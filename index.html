@@ -1,0 +1,1962 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guía EGEL — Ingeniería Biomédica</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap');
+:root{--bg:#f4f3ef;--sur:#fff;--s2:#f0eeea;--bor:#e2dfd8;--tx:#1a1917;--t2:#6b6860;--t3:#9b9890;--bl:#1d5fa8;--bll:#e8f0fa;--gr:#1a6b3c;--grl:#e6f4ec;--am:#8a5a00;--aml:#fdf3dc;--rd:#a02020;--rdl:#fceaea}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--tx);font-size:14px;line-height:1.6;min-height:100vh}
+header{background:var(--tx);color:#fff;padding:1.1rem 1.5rem;position:sticky;top:0;z-index:100}
+header h1{font-size:15px;font-weight:600;letter-spacing:-.02em}
+header p{font-size:10px;opacity:.4;font-family:'DM Mono',monospace;margin-top:2px}
+.tb{background:var(--sur);border-bottom:1px solid var(--bor);padding:0 1rem;display:flex;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.tb::-webkit-scrollbar{display:none}
+.t{padding:.65rem .85rem;font-size:11.5px;font-weight:500;color:var(--t2);cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap;background:none;border-top:none;border-left:none;border-right:none;font-family:'DM Sans',sans-serif;transition:all .2s}
+.t:hover{color:var(--tx)}.t.on{color:var(--tx);border-bottom-color:var(--tx)}
+main{max-width:940px;margin:0 auto;padding:1.3rem}
+.sec{display:none}.sec.vis{display:block}
+.sl{font-size:9.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--t3);margin-bottom:.8rem;font-family:'DM Mono',monospace}
+.ssl{font-size:9.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--t3);margin:1.1rem 0 .65rem;padding-top:.8rem;border-top:1px solid var(--bor);font-family:'DM Mono',monospace}
+.cd{background:var(--sur);border:1px solid var(--bor);border-radius:12px;padding:.9rem 1.1rem;margin-bottom:8px}
+.ct{font-size:13.5px;font-weight:600;color:var(--tx);margin-bottom:4px;display:flex;align-items:center;flex-wrap:wrap;gap:5px}
+.cs{font-size:10.5px;color:var(--t3);margin-bottom:8px;font-family:'DM Mono',monospace}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px}
+.g3{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:7px}
+.g4{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:7px}
+.bx{display:inline-block;font-size:9.5px;font-weight:600;padding:2px 7px;border-radius:20px;font-family:'DM Mono',monospace}
+.bb{background:var(--bll);color:var(--bl)}.bg{background:var(--grl);color:var(--gr)}.ba{background:var(--aml);color:var(--am)}.br{background:var(--rdl);color:var(--rd)}
+.rw{display:flex;gap:9px;align-items:flex-start;margin-bottom:6px}
+.dot{width:5px;height:5px;border-radius:50%;flex-shrink:0;margin-top:8px}
+.db{background:var(--bl)}.dg{background:var(--gr)}.da{background:var(--am)}.dr{background:var(--rd)}.dz{background:var(--t3)}
+.it{font-size:12.5px;color:var(--t2);line-height:1.5}.it b{font-weight:600;color:var(--tx)}
+.nc{width:21px;height:21px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:600;flex-shrink:0;margin-top:1px;font-family:'DM Mono',monospace}
+.nb{background:var(--bll);color:var(--bl)}.ng{background:var(--grl);color:var(--gr)}.na{background:var(--aml);color:var(--am)}.nr{background:var(--rdl);color:var(--rd)}.nz{background:var(--s2);color:var(--t2)}
+.cb{border-left:3px solid var(--bl);background:var(--bll)}
+.cg{border-left:3px solid var(--gr);background:var(--grl)}
+.ca{border-left:3px solid var(--am);background:var(--aml)}
+.cr{border-left:3px solid var(--rd);background:var(--rdl)}
+.tl{background:var(--s2);border-radius:9px;padding:9px 11px}
+.tn{font-size:9.5px;font-weight:600;color:var(--t3);font-family:'DM Mono',monospace;margin-bottom:2px}
+.tt{font-size:12.5px;font-weight:600;color:var(--tx);margin-bottom:2px}
+.td{font-size:11.5px;color:var(--t2);line-height:1.4}
+.ab{background:var(--sur);border:1px solid var(--bor);border-radius:9px;padding:9px;flex:1;min-width:110px}
+/* Resumen cards */
+.nom-card{background:var(--sur);border:1px solid var(--bor);border-radius:12px;padding:1rem 1.1rem;margin-bottom:10px}
+.nom-title{font-size:12px;font-weight:600;color:var(--t3);font-family:'DM Mono',monospace;margin-bottom:3px}
+.nom-name{font-size:14px;font-weight:600;color:var(--tx);margin-bottom:6px}
+.nom-desc{font-size:12.5px;color:var(--t2);line-height:1.5}
+.nom-tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px}
+/* flash */
+#fc-w{background:var(--sur);border:1px solid var(--bor);border-radius:12px;padding:1.6rem;min-height:160px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;cursor:pointer;margin-bottom:10px;transition:transform .1s;user-select:none}
+#fc-w:active{transform:scale(.99)}
+#fc-h{font-size:9.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--t3);font-family:'DM Mono',monospace;margin-bottom:10px}
+#fc-q{font-size:14.5px;font-weight:500;color:var(--tx);line-height:1.5;max-width:640px}
+#fc-a{font-size:12.5px;color:var(--t2);margin-top:12px;line-height:1.7;white-space:pre-line;max-width:640px;display:none;padding:10px 14px;background:var(--s2);border-radius:7px;text-align:left}
+#fc-nav{display:flex;gap:8px;align-items:center}
+.fb{flex:1;padding:7px;border-radius:7px;border:1px solid var(--bor);background:transparent;cursor:pointer;font-size:12.5px;font-family:'DM Sans',sans-serif;color:var(--t2);transition:all .15s}
+.fb:hover{background:var(--s2);color:var(--tx)}
+#fc-cnt{font-family:'DM Mono',monospace;font-size:11.5px;color:var(--t3);min-width:50px;text-align:center}
+.fp{height:3px;background:var(--bor);border-radius:2px;margin-bottom:10px;overflow:hidden}
+.fb2{height:100%;background:var(--tx);border-radius:2px;transition:width .3s}
+</style>
+</head>
+<body>
+<header>
+  <h1>Guía de Estudio EGEL — Ingeniería Biomédica</h1>
+  <p>CENETEC · NOM-087 · NOM-229 · NOM-007 · NOM-240 · NOM-016 · NOM-025 · NOM-027 · NOM-241 · NOM-031 — Todo el contenido del documento</p>
+</header>
+<div class="tb">
+  <button class="t on" onclick="show('resumen',this)">📋 Resumen General</button>
+  <button class="t" onclick="show('cenetec',this)">CENETEC</button>
+  <button class="t" onclick="show('n087',this)">NOM-087 RPBI</button>
+  <button class="t" onclick="show('n229',this)">NOM-229 Rayos X</button>
+  <button class="t" onclick="show('n007',this)">NOM-007 Lab Clínico</button>
+  <button class="t" onclick="show('n240',this)">NOM-240 Tecnovig.</button>
+  <button class="t" onclick="show('n016',this)">NOM-016 Hospital</button>
+  <button class="t" onclick="show('n025',this)">NOM-025 UCI</button>
+  <button class="t" onclick="show('n027',this)">NOM-027 Urgencias</button>
+  <button class="t" onclick="show('n241',this)">NOM-241 BPF</button>
+  <button class="t" onclick="show('n031',this)">NOM-031 Radiación</button>
+  <button class="t" onclick="show('flash',this)">⚡ Flash Cards</button>
+</div>
+<main>
+
+<!-- ===== RESUMEN GENERAL ===== -->
+<div id="resumen" class="sec vis">
+<div class="sl">Resumen General — De qué trata cada norma</div>
+
+<div class="nom-card cb">
+<div class="nom-title">CENETEC-Salud</div>
+<div class="nom-name">Glosario y Gestión de Equipo Médico</div>
+<div class="nom-desc">Proyecto de CENETEC para estandarizar la terminología en Ingeniería Biomédica. Define conceptos clave como dispositivo médico, equipo médico, gestión tecnológica, análisis de riesgo, costo-efectividad, costo-utilidad (QALY), tecnovigilancia y registro sanitario. Establece los <b>5 procesos del ciclo de vida</b> del equipo médico: Planeación → Incorporación → Instalación → Operación → Baja. La coordinación central es del ingeniero biomédico. El equilibrio obligatorio es: Seguridad + Eficacia + Costo-efectividad.</div>
+<div class="nom-tags"><span class="bx bb">Dispositivos médicos</span><span class="bx bg">Ciclo de vida</span><span class="bx ba">Gestión tecnológica</span><span class="bx bb">CENETEC</span></div>
+</div>
+
+<div class="nom-card">
+<div class="nom-title">NOM-087-ECOL-SSA1-2002</div>
+<div class="nom-name">Protección Ambiental — Residuos Peligrosos Biológico-Infecciosos (RPBI) — Clasificación y Especificaciones de Manejo</div>
+<div class="nom-desc">Norma obligatoria para hospitales, clínicas y empresas que manejan residuos biológico-infecciosos. Autoridad principal: <b>SEMARNAT</b> (con participación de SSA). Clasifica los RPBI en 5 tipos: Sangre (4.1), Cultivos y cepas (4.2), Patológicos (4.3), No anatómicos (4.4), Punzocortantes (4.5). Clasifica establecimientos en <b>Nivel I, II y III</b> según tamaño y volumen de residuos. Establece colores de envase (rojo para sangre/cultivos, amarillo para patológicos), tiempos máximos de almacenamiento (30/15/7 días según nivel), y el orden obligatorio de manejo: Identificación → Envasado → Almacenamiento → Recolección → Transporte → Tratamiento → Disposición final.</div>
+<div class="nom-tags"><span class="bx br">RPBI</span><span class="bx bb">SEMARNAT</span><span class="bx ba">Bolsas y recipientes</span><span class="bx bg">Almacenamiento 4°C</span></div>
+</div>
+
+<div class="nom-card">
+<div class="nom-title">NOM-229-SSA1-2002</div>
+<div class="nom-name">Requisitos Técnicos para las Instalaciones, Responsabilidades Sanitarias, Especificaciones Técnicas para los Equipos y Protección Radiológica en Establecimientos de Diagnóstico Médico con Rayos X</div>
+<div class="nom-desc">Regula instalaciones con equipos de rayos X para uso en humanos (excepto odontología convencional y densitometría). Principio central: <b>ALARA</b> (tan bajo como razonablemente sea posible). Cubre radiografía convencional, fluoroscopia, tomografía multicorte, mamografía, panorámica dental y equipos móviles. Define límites de dosis para el POE (Personal Ocupacionalmente Expuesto): 50 mSv/año estocásticos, 500 mSv deterministas, 150 mSv cristalino. Establece responsabilidades del titular, médico radiólogo, técnico radiólogo y asesor en seguridad radiológica. El expediente del POE debe conservarse <b>30 años</b>. Aplica ALARA estrictamente.</div>
+<div class="nom-tags"><span class="bx bb">ALARA</span><span class="bx ba">POE</span><span class="bx br">Mamografía</span><span class="bx bg">Blindajes</span><span class="bx bb">Tomografía</span></div>
+</div>
+
+<div class="nom-card">
+<div class="nom-title">NOM-007-SSA3-2011</div>
+<div class="nom-name">Para la Organización y Funcionamiento de los Laboratorios Clínicos</div>
+<div class="nom-desc">Establece requisitos para laboratorios clínicos públicos, privados y sociales. El responsable sanitario debe ser químico (mín. 3 años experiencia o posgrado) o médico especialista en patología clínica. El médico debe ofrecer al paciente <b>mínimo 3 opciones</b> de laboratorio. Requiere control de calidad en las 3 fases: preanalítica, analítica y postanalítica. Establece áreas obligatorias, documentos obligatorios (8 manuales + programas), y equipamiento específico por área (hematología, microbiología, parasitología, ginecológica, toma de muestras, lavado y esterilización). Microbiología requiere campana de bioseguridad. Mínimo 2 m² libres por trabajador.</div>
+<div class="nom-tags"><span class="bx bb">Responsable sanitario</span><span class="bx bg">Control de calidad</span><span class="bx ba">3 fases analíticas</span><span class="bx bb">Campana bioseguridad</span></div>
+</div>
+
+<div class="nom-card">
+<div class="nom-title">NOM-240-SSA1-2012</div>
+<div class="nom-name">Instalación y Operación de la Tecnovigilancia</div>
+<div class="nom-desc">Establece lineamientos para la tecnovigilancia de dispositivos médicos en México. Aplica a instituciones del SNS, titulares de registro sanitario, distribuidores y usuarios. Diferencia clave: <b>incidente adverso</b> (producto en uso con paciente) vs <b>queja de calidad</b> (falla sin contacto con paciente). El CNFV (Centro Nacional de Farmacovigilancia) coordina. Los 3 criterios para notificar: ocurrió en México + relación con dispositivo + resultado grave. Plazos: 2 días (amenaza grave), 10 días (muerte/deterioro), 30 días (otros). Los registros se conservan mínimo 5 años o 1 año posterior a vida útil. Analiza tendencias con fórmula i = n/d.</div>
+<div class="nom-tags"><span class="bx br">Incidente adverso</span><span class="bx bb">CNFV</span><span class="bx ba">Plazos 2/10/30 días</span><span class="bx bg">Tendencias</span></div>
+</div>
+
+<div class="nom-card">
+<div class="nom-title">NOM-016-SSA3-2012</div>
+<div class="nom-name">Que Establece las Características Mínimas de Infraestructura y Equipamiento de Hospitales y Consultorios de Atención Médica Especializada</div>
+<div class="nom-desc">Define infraestructura mínima para hospitales y consultorios especializados. Cubre: unidad quirúrgica (zonas gris/negra/blanca), CEyE, central de gases (verde=O₂, azul=N₂O), hospitalización adultos y pediatría, UCI, obstetricia, tocoquirúrgica, urgencias, inhaloterapia, nutriología, rehabilitación, farmacia, dietología, lavandería y áreas administrativas. La sala de operaciones requiere 20-25 cambios de aire/hora sin recirculación. UCI: 16 contactos grado médico por cubículo. Consultorios Tipo I (entrevista/exploración), Tipo II (con sanitario), Tipo III (con locales anexos). Vigencia: 60 días desde publicación. Sustituye NOM-197-SSA1-2000.</div>
+<div class="nom-tags"><span class="bx bb">Quirófano</span><span class="bx bg">Central gases</span><span class="bx ba">UCI 16 contactos</span><span class="bx br">20-25 cambios aire</span><span class="bx bb">Apéndices A-AK</span></div>
+</div>
+
+<div class="nom-card">
+<div class="nom-title">NOM-025-SSA3-2013</div>
+<div class="nom-name">Para la Organización y Funcionamiento de las Unidades de Cuidados Intensivos</div>
+<div class="nom-desc">Regula las UCI adultos (UCIA), pediátrica (UCIP) y neonatal (UCIN). Define criterios de ingreso por prioridades (I-IV) y egreso (programado, no programado, no previsto, defunción). UCI requiere filtro sanitario con lavabo, jabón germicida, gel y toallas. Temperatura: 24-28°C, humedad: 30-60%. UCIN específica: ruido máx. 45 dB continuo y 65 dB transitorio, espacio entre incubadoras mínimo 2 m, área para madres mínimo 6 m². El carro rojo neonatal incluye desfibrilador con descarga 2 a 200 J. Vigencia: 60 días desde publicación.</div>
+<div class="nom-tags"><span class="bx bb">UCIA/UCIP/UCIN</span><span class="bx bg">Prioridades I-IV</span><span class="bx ba">Ruido 45/65 dB</span><span class="bx br">Carro rojo</span></div>
+</div>
+
+<div class="nom-card">
+<div class="nom-title">NOM-027-SSA3-2013</div>
+<div class="nom-name">Regulación de los Servicios de Salud. Que Establece los Criterios de Funcionamiento y Atención en los Servicios de Urgencias de los Establecimientos para la Atención Médica</div>
+<div class="nom-desc">Define infraestructura, equipamiento y organización del servicio de urgencias. Urgencia = problema que pone en riesgo la vida, un órgano o una función. Servicio disponible 24/7, personal mínimo: 1 médico + 1 enfermero. Tiempo máximo en urgencias: <b>12 horas</b>. El médico debe registrar notas de evolución cada 8 horas mínimo. Servicios de apoyo 24/7: laboratorio, radiología y banco de sangre. Áreas mínimas obligatorias: recepción, valoración, descontaminación, hidratación pediátrica, observación, central de enfermeras, sala de choque, curaciones y sala de espera. El Apéndice B detalla equipamiento por área.</div>
+<div class="nom-tags"><span class="bx br">12 horas máx.</span><span class="bx bb">24/7</span><span class="bx bg">Sala de choque</span><span class="bx ba">Carro rojo</span></div>
+</div>
+
+<div class="nom-card">
+<div class="nom-title">NOM-241-SSA1-2021</div>
+<div class="nom-name">Buenas Prácticas de Fabricación de Dispositivos Médicos</div>
+<div class="nom-desc">Regula el diseño, desarrollo, fabricación, almacenamiento y distribución de dispositivos médicos según su clase de riesgo (I, II, III). Establece el Sistema de Gestión de Calidad con 13 elementos mínimos. Define las 4 etapas de calificación: CD (diseño), CI (instalación), CO (operación), CE (desempeño) — en ese orden obligatorio. La validación de procesos requiere mínimo 3 lotes consecutivos. Documentos se conservan mínimo 1 año post-caducidad o 5 años post-liberación (lo mayor). El responsable sanitario ocupa el nivel más alto de calidad. Cubre también radiofármacos, remanufactura y BPAD (Buenas Prácticas de Almacenamiento y Distribución).</div>
+<div class="nom-tags"><span class="bx bb">Clases I/II/III</span><span class="bx bg">CD/CI/CO/CE</span><span class="bx ba">3 lotes validación</span><span class="bx br">BPAD</span><span class="bx bb">Radiofármacos</span></div>
+</div>
+
+<div class="nom-card">
+<div class="nom-title">NOM-031-NUCL-2011</div>
+<div class="nom-name">Requisitos para el Entrenamiento del Personal Ocupacionalmente Expuesto a Radiaciones Ionizantes</div>
+<div class="nom-desc">Establece los requisitos de formación para personal que trabaja con fuentes de radiación ionizante. Autoridad: <b>CNSNS</b> (Comisión Nacional de Seguridad Nuclear y Salvaguardias). Escolaridad mínima POE: secundaria. ESR Clase A y B: 144 horas (104 teoría + 40 práctica). ESR Clase C: 80 horas (58 teoría + 22 práctica). POE: 40 horas (24 teoría + 16 práctica). Entrenamiento periódico: ESR cada 5 años (40 h), POE cada año. El curso del POE lo imparte el ESR. Instalaciones tipo I-A, I-B, II-A, II-B para ESR A/B; tipo I-C, II-C para ESR C. El CNSNS evalúa el cumplimiento revisando materiales, clases y exámenes.</div>
+<div class="nom-tags"><span class="bx bb">CNSNS</span><span class="bx bg">ESR 144/80 h</span><span class="bx ba">POE 40 h</span><span class="bx br">Cada año</span><span class="bx bb">ALARA</span></div>
+</div>
+
+</div>
+<!-- end resumen -->
+
+
+<!-- ===== CENETEC ===== -->
+<div id="cenetec" class="sec">
+<div class="sl">CENETEC-Salud · Glosario y Gestión de Equipo Médico</div>
+<div class="g2">
+<div class="cd">
+<div class="ct">¿Qué es el Glosario de CENETEC?</div>
+<div class="rw"><div class="dot db"></div><div class="it">Estandarizar términos y <b>evitar confusiones conceptuales</b></div></div>
+<div class="rw"><div class="dot db"></div><div class="it">Unificar lenguaje entre técnicos y tomadores de decisiones</div></div>
+<div class="rw"><div class="dot da"></div><div class="it"><b>Problema:</b> poca claridad en Ingeniería Biomédica, "Ingeniería Clínica" y "Gestión de Equipo Médico" no reconocidos plenamente</div></div>
+<div class="rw"><div class="dot dg"></div><div class="it"><b>Solución:</b> comité coordinador + validación científica + consenso con expertos</div></div>
+<div class="rw"><div class="dot dg"></div><div class="it"><b>Objetivo:</b> mejor comunicación, mayor seguridad, mejor acceso con calidad y equidad</div></div>
+</div>
+<div class="cd">
+<div class="ct">Contexto Internacional</div>
+<div class="rw"><div class="dot db"></div><div class="it"><b>Resolución WHA 60.29</b> aprobada por la OMS — exhorta a planear, evaluar y gestionar tecnologías sanitarias</div></div>
+<div class="rw"><div class="dot db"></div><div class="it">Evaluación internacional coordinada por <b>INHTA</b></div></div>
+<div class="rw"><div class="dot da"></div><div class="it"><b>EE.UU.:</b> FDA · <b>México:</b> COFEPRIS</div></div>
+<div class="rw"><div class="dot dr"></div><div class="it"><b>Diagnóstico CENETEC México:</b> equipos inoperantes, planeación deficiente, falta de perfiles adecuados → riesgo al paciente, mayor costo, baja calidad</div></div>
+</div>
+</div>
+<div class="cd">
+<div class="ct">Conceptos Clave del Glosario</div>
+<div class="g2">
+<div>
+<div class="rw"><div class="dot db"></div><div class="it"><b>Dispositivo médico:</b> producto para prevenir, diagnosticar, tratar o rehabilitar. <b>No actúa por medios farmacológicos</b></div></div>
+<div class="rw"><div class="dot db"></div><div class="it"><b>Equipo médico:</b> dispositivo que requiere mantenimiento, calibración y gestión técnica</div></div>
+<div class="rw"><div class="dot db"></div><div class="it"><b>Gestión de equipo médico:</b> procesos sistemáticos para garantizar seguridad, eficacia y costo-efectividad durante todo el ciclo de vida</div></div>
+<div class="rw"><div class="dot da"></div><div class="it"><b>Administración vs Gestión:</b> Administración = enfoque administrativo. Gestión tecnológica = enfoque técnico + clínico + económico</div></div>
+</div>
+<div>
+<div class="rw"><div class="dot dg"></div><div class="it"><b>Análisis de riesgo:</b> identifica probabilidad y severidad del daño</div></div>
+<div class="rw"><div class="dot dg"></div><div class="it"><b>Análisis costo-efectividad:</b> compara costos monetarios contra resultados clínicos</div></div>
+<div class="rw"><div class="dot dg"></div><div class="it"><b>Análisis costo-utilidad:</b> evalúa calidad y cantidad de vida. Usa <b>QALY</b></div></div>
+<div class="rw"><div class="dot dg"></div><div class="it"><b>Evaluación de tecnologías para la salud:</b> estudio multidisciplinario para decisiones públicas</div></div>
+<div class="rw"><div class="dot dg"></div><div class="it"><b>Tecnovigilancia:</b> sistema de notificación de incidentes adversos</div></div>
+<div class="rw"><div class="dot dg"></div><div class="it"><b>Registro sanitario:</b> autorización oficial para uso de dispositivos</div></div>
+</div>
+</div>
+</div>
+<div class="cd cb">
+<div class="ct">Definición Formal de Gestión de Equipo Médico</div>
+<div class="it">Procesos interrelacionados y sistemáticos que garantizan funcionamiento, aseguran uso seguro y cubren toda la vida útil. <b>Equilibrio obligatorio: Seguridad + Eficacia + Costo-efectividad. Si uno falla, la gestión falla.</b></div>
+</div>
+<div class="ssl">Los 5 Procesos del Ciclo de Vida — Orden Obligatorio</div>
+<div class="g4">
+<div class="tl" style="border:1px solid var(--bor)"><div class="tn">5.3.1</div><div class="tt">Planeación</div><div class="td">Introduce racionalidad. Incluye: diagnóstico epidemiológico, análisis demográfico, revisión de infraestructura, evaluación tecnológica, estudio de mercado y análisis financiero. Resultado: requerimientos técnicos claros.</div></div>
+<div class="tl" style="border:1px solid var(--bor)"><div class="tn">5.3.2</div><div class="tt">Incorporación</div><div class="td">Formas: compra, arrendamiento, donación, comodato, APP. Evaluación obligatoria: jurídica (cumplimiento legal), económica (suficiencia presupuestal), técnica (cumplimiento de especificaciones). La instalación no siempre está incluida aquí.</div></div>
+<div class="tl" style="border:1px solid var(--bor)"><div class="tn">5.3.3</div><div class="tt">Instalación</div><div class="td">Aplica a equipos complejos. Requiere: infraestructura eléctrica, gases medicinales, blindajes, condiciones ambientales. Incluye: pruebas de funcionamiento y capacitación inicial.</div></div>
+<div class="tl" style="border:1px solid var(--bor)"><div class="tn">5.3.4</div><div class="tt">Operación</div><div class="td">Etapa más larga. Incluye: alta en inventario, seguimiento de garantía, mantenimiento preventivo, mantenimiento correctivo, capacitación continua y tecnovigilancia. Requiere coordinación permanente.</div></div>
+<div class="tl" style="border:1px solid var(--bor)"><div class="tn">5.3.5</div><div class="tt">Baja</div><div class="td">Causas: obsolescencia, falla irreparable, no rentabilidad, actualización tecnológica. Requiere: dictamen técnico, cancelación en inventario y disposición final legal. Objetivo: evitar riesgos y acumulación innecesaria.</div></div>
+</div>
+<div class="ssl">Responsabilidades y Beneficios</div>
+<div class="g2">
+<div class="cd">
+<div class="ct">Responsabilidad Multidisciplinaria</div>
+<div class="rw"><div class="dot db"></div><div class="it"><b>Coordinación central:</b> Ingeniero Biomédico</div></div>
+<div class="rw"><div class="dot dg"></div><div class="it"><b>Área médica:</b> criterio clínico</div></div>
+<div class="rw"><div class="dot da"></div><div class="it"><b>Área administrativa:</b> adquisición</div></div>
+<div class="rw"><div class="dot db"></div><div class="it"><b>Área técnica:</b> mantenimiento</div></div>
+<div class="rw"><div class="dot dz"></div><div class="it"><b>Autoridad institucional:</b> validación</div></div>
+</div>
+<div class="cd">
+<div class="ct">Beneficios de la Gestión</div>
+<div class="rw"><div class="dot dg"></div><div class="it">Menor subutilización y sobreutilización</div></div>
+<div class="rw"><div class="dot dg"></div><div class="it">Reducción de costos</div></div>
+<div class="rw"><div class="dot dg"></div><div class="it">Mayor seguridad y disponibilidad</div></div>
+<div class="rw"><div class="dot dg"></div><div class="it">Inventarios confiables e inversiones rentables</div></div>
+<div class="rw"><div class="dot dg"></div><div class="it">Impacto directo en seguridad del paciente, calidad y control de costos</div></div>
+</div>
+</div>
+</div>
+
+<!-- ===== NOM-087 ===== -->
+<div id="n087" class="sec">
+<div class="sl">NOM-087-ECOL-SSA1-2002 · Protección Ambiental — Residuos Peligrosos Biológico-Infecciosos — Clasificación y Especificaciones de Manejo</div>
+<div class="cd">
+<div class="ct">Objetivo, Autoridad y Definiciones Clave</div>
+<div class="g2">
+<div>
+<div class="rw"><div class="dot db"></div><div class="it"><b>SEMARNAT:</b> autoridad que regula y controla residuos peligrosos</div></div>
+<div class="rw"><div class="dot db"></div><div class="it"><b>SSA:</b> participa en instalaciones médicas (hospitales regulados por Sec. Salud)</div></div>
+<div class="rw"><div class="dot da"></div><div class="it">Residuo peligroso: corrosivo, reactivo, explosivo, tóxico, inflamable o biológico-infeccioso que dañe al ambiente o salud</div></div>
+<div class="rw"><div class="dot da"></div><div class="it">Se basa en NOM-052-ECOL-1993</div></div>
+</div>
+<div>
+<div class="rw"><div class="dot dg"></div><div class="it"><b>Agente biológico-infeccioso:</b> microorganismo que causa enfermedad si hay suficiente cantidad, ambiente adecuado, persona vulnerable y vía de entrada</div></div>
+<div class="rw"><div class="dot dg"></div><div class="it"><b>Cepa:</b> grupo de microorganismos que proviene de un mismo aislamiento</div></div>
+<div class="rw"><div class="dot dg"></div><div class="it"><b>Agente enteropatógeno:</b> causa enfermedad digestiva, transmisión oral-fecal</div></div>
+<div class="rw"><div class="dot dg"></div><div class="it"><b>Irreconocible:</b> cuando pierde su forma para evitar reutilización</div></div>
+<div class="rw"><div class="dot dg"></div><div class="it"><b>RPBI:</b> materiales generados en servicios médicos que contienen microorganismos capaces de causar enfermedad</div></div>
+</div>
+</div>
+</div>
+<div class="cd cb">
+<div class="ct">Clasificación de RPBI — 5 Tipos <span class="bx bb">Memoriza todos</span></div>
+<div class="g2">
+<div>
+<div class="rw"><div class="nc nb">4.1</div><div class="it"><b>Sangre:</b> líquida y sus componentes líquidos. Derivados no comerciales (células madre hematopoyéticas, fracciones)</div></div>
+<div class="rw"><div class="nc nb">4.2</div><div class="it"><b>Cultivos y cepas:</b> de diagnóstico, investigación, producción o control de microorganismos + material desechable en contacto con ellos</div></div>
+<div class="rw"><div class="nc na">4.3</div><div class="it"><b>Patológicos:</b> tejidos, órganos o partes del cuerpo (sin formol). Muestras para análisis (no orina ni excremento). Cadáveres/partes de animales infectados en investigación</div></div>
+</div>
+<div>
+<div class="rw"><div class="nc nb">4.4</div><div class="it"><b>No anatómicos:</b> envases con sangre líquida. Gasas/materiales empapados con sangre o líquido sinovial/pericárdico/pleural/cefalorraquídeo/peritoneal. Material con esputo de TB. Material con fiebres hemorrágicas. Material absorbente de jaulas de animales con agentes enteropatógenos</div></div>
+<div class="rw"><div class="nc nr">4.5</div><div class="it"><b>Punzocortantes:</b> agujas, lancetas, bisturís, navajas, tubos capilares, agujas de sutura/acupuntura/tatuaje, estiletes de catéter. Vidrio roto de lab NO entra si se desinfecta primero</div></div>
+</div>
+</div>
+</div>
+<div class="cd">
+<div class="ct">Clasificación de Establecimientos Generadores</div>
+<div class="g3">
+<div class="tl" style="border:1px solid var(--bor)"><div class="tn">NIVEL I</div><div class="td">• Hospitales de 1 a 5 camas<br>• 1 a 50 muestras/día<br>• Bancos de sangre pequeños<br>• Hospitales psiquiátricos<br>• Centros de toma de muestras<br>• Investigación no de alto nivel<br><b>Almacenamiento: máx. 30 días</b><br>No obligado a cumplir 6.3.5</div></div>
+<div class="tl" style="border:1px solid var(--bor)"><div class="tn">NIVEL II</div><div class="td">• 6 a 60 camas<br>• 51 a 200 muestras/día<br>• Bioterios con agentes infecciosos<br>• 25 a 100 kg al mes<br><b>Almacenamiento: máx. 15 días</b></div></div>
+<div class="tl" style="border:1px solid var(--bor)"><div class="tn">NIVEL III</div><div class="td">• Más de 60 camas<br>• Más de 200 muestras/día<br>• Centros de investigación en enf. infecciosas<br>• Más de 100 kg al mes<br><b>Almacenamiento: máx. 7 días</b></div></div>
+</div>
+<div style="margin-top:6px;font-size:12px;color:var(--t2)"><b>Art. 5.2:</b> Si varios establecimientos pequeños están en el mismo edificio, pueden contratar una sola empresa para manejar los residuos. Esa empresa será la responsable.</div>
+<div style="margin-top:6px;background:var(--rdl);border-radius:7px;padding:7px 11px;font-size:12px;color:var(--rd)"><b>Regla clave:</b> más grande el establecimiento → menos días de almacenamiento.</div>
+</div>
+<div class="ssl">Envasado — Tabla 2</div>
+<div class="cd">
+<div class="ct">Color y tipo de envase por residuo</div>
+<div style="overflow-x:auto;margin-top:8px">
+<table style="width:100%;border-collapse:collapse;font-size:12px">
+<thead><tr style="background:var(--s2)">
+<th style="text-align:left;padding:6px 8px;border:1px solid var(--bor)">Tipo (Art.)</th>
+<th style="padding:6px 8px;border:1px solid var(--bor)">Estado</th>
+<th style="padding:6px 8px;border:1px solid var(--bor)">Envase</th>
+<th style="padding:6px 8px;border:1px solid var(--bor)">Color</th>
+</tr></thead>
+<tbody>
+<tr><td style="padding:6px 8px;border:1px solid var(--bor)"><b>4.1 Sangre</b></td><td style="padding:6px 8px;border:1px solid var(--bor);text-align:center">Líquido</td><td style="padding:6px 8px;border:1px solid var(--bor)">Recipiente hermético rígido</td><td style="padding:6px 8px;border:1px solid var(--bor);text-align:center;background:#fde8e8;color:#a02020"><b>Rojo</b></td></tr>
+<tr><td style="padding:6px 8px;border:1px solid var(--bor)"><b>4.2 Cultivos y cepas</b></td><td style="padding:6px 8px;border:1px solid var(--bor);text-align:center">Sólido</td><td style="padding:6px 8px;border:1px solid var(--bor)">Bolsa polietileno</td><td style="padding:6px 8px;border:1px solid var(--bor);text-align:center;background:#fde8e8;color:#a02020"><b>Rojo</b></td></tr>
+<tr><td style="padding:6px 8px;border:1px solid var(--bor)"><b>4.3 Patológicos</b></td><td style="padding:6px 8px;border:1px solid var(--bor);text-align:center">Sólido</td><td style="padding:6px 8px;border:1px solid var(--bor)">Bolsa polietileno</td><td style="padding:6px 8px;border:1px solid var(--bor);text-align:center;background:#fef9e7;color:#8a5a00"><b>Amarillo</b></td></tr>
+<tr><td style="padding:6px 8px;border:1px solid var(--bor)"><b>4.3 Patológicos</b></td><td style="padding:6px 8px;border:1px solid var(--bor);text-align:center">Líquido</td><td style="padding:6px 8px;border:1px solid var(--bor)">Recipiente hermético rígido</td><td style="padding:6px 8px;border:1px solid var(--bor);text-align:center;background:#fef9e7;color:#8a5a00"><b>Amarillo</b></td></tr>
+<tr><td style="padding:6px 8px;border:1px solid var(--bor)"><b>4.4 No anatómicos</b></td><td style="padding:6px 8px;border:1px solid var(--bor);text-align:center">Sólido</td><td style="padding:6px 8px;border:1px solid var(--bor)">Bolsa polietileno</td><td style="padding:6px 8px;border:1px solid var(--bor);text-align:center;background:#fde8e8;color:#a02020"><b>Rojo</b></td></tr>
+<tr><td style="padding:6px 8px;border:1px solid var(--bor)"><b>4.4 No anatómicos</b></td><td style="padding:6px 8px;border:1px solid var(--bor);text-align:center">Líquido</td><td style="padding:6px 8px;border:1px solid var(--bor)">Recipiente hermético rígido</td><td style="padding:6px 8px;border:1px solid var(--bor);text-align:center;background:#fde8e8;color:#a02020"><b>Rojo</b></td></tr>
+<tr><td style="padding:6px 8px;border:1px solid var(--bor)"><b>4.5 Punzocortantes</b></td><td style="padding:6px 8px;border:1px solid var(--bor);text-align:center">Sólido</td><td style="padding:6px 8px;border:1px solid var(--bor)">Recipiente rígido polipropileno</td><td style="padding:6px 8px;border:1px solid var(--bor);text-align:center;background:#fde8e8;color:#a02020"><b>Rojo</b></td></tr>
+</tbody>
+</table>
+</div>
+<div style="margin-top:8px;background:var(--aml);border-radius:7px;padding:7px 11px;font-size:12px;color:var(--am)"><b>Truco:</b> Rojo = sangre/microorganismos. Amarillo = patológicos (órganos/tejidos). Rígido polipropileno = solo punzocortantes. <b>Llenado máximo: 80% en todos los casos.</b></div>
+</div>
+<div class="cd">
+<div class="ct">Especificaciones de Bolsas — Tabla 3</div>
+<div class="g3">
+<div class="tl"><div class="tn">TENSIÓN (kg/cm²)</div><div class="tt">SL: 140 · ST: 120</div></div>
+<div class="tl"><div class="tn">ELONGACIÓN (%)</div><div class="tt">SL: 150 · ST: 400</div></div>
+<div class="tl"><div class="tn">RASGADO (gramos)</div><div class="tt">SL: 90 · ST: 150</div></div>
+</div>
+<div style="margin-top:7px;font-size:12px;color:var(--t2)"><b>SL</b> = Sistema Longitudinal (arriba-abajo) · <b>ST</b> = Sistema Transversal (izquierda-derecha). Las bolsas rojas: calibre mín. 200. Amarillas: calibre mín. 300. Deben ser de polietileno, impermeables, con símbolo de riesgo biológico y leyenda "RESIDUOS PELIGROSOS BIOLÓGICO-INFECCIOSOS". Libres de cloro, &lt;1 ppm metales pesados. Leyenda: "RESIDUOS PELIGROSOS LÍQUIDOS BIOLÓGICO-INFECCIOSOS". Símbolo de riesgo biológico.</div>
+</div>
+<div class="cd">
+<div class="ct">Recipientes para Punzocortantes (6.2.2)</div>
+<div class="g2">
+<div>
+<div class="rw"><div class="dot db"></div><div class="it">Rígidos, polipropileno color rojo</div></div>
+<div class="rw"><div class="dot db"></div><div class="it">Resistencia mínima: <b>12.5 Newtons</b> (probado con aguja calibre 21 x 32 mm)</div></div>
+<div class="rw"><div class="dot db"></div><div class="it">Tener separador de agujas y abertura especial</div></div>
+<div class="rw"><div class="dot db"></div><div class="it">Tapa de cierre seguro y permanente</div></div>
+<div class="rw"><div class="dot db"></div><div class="it">Permitir ver cuánto están llenos. Resistir caídas. Destruibles por métodos físicos</div></div>
+</div>
+<div>
+<div class="rw"><div class="dot da"></div><div class="it">Llenar solo al <b>80%</b>. No abrir ni vaciar después de cerrar</div></div>
+<div class="rw"><div class="dot da"></div><div class="it">Leyenda: "RESIDUOS PELIGROSOS PUNZOCORTANTES BIOLÓGICO-INFECCIOSOS"</div></div>
+<div class="rw"><div class="dot dg"></div><div class="it"><b>Excepción zonas rurales</b> (&lt;2,500 hab. y difícil acceso): latas con tapa removible o botes plásticos con tapa de rosca, 1-2 litros</div></div>
+</div>
+</div>
+</div>
+<div class="cd">
+<div class="ct">Almacenamiento (6.3)</div>
+<div class="g2">
+<div>
+<div class="rw"><div class="dot db"></div><div class="it">Área exclusiva para almacenamiento temporal</div></div>
+<div class="rw"><div class="dot db"></div><div class="it">Contenedores metálicos o de plástico con tapa, símbolo y leyenda</div></div>
+<div class="rw"><div class="dot da"></div><div class="it"><b>Patológicos:</b> máximo <b>4°C</b> en áreas de patología o refrigeradores designados</div></div>
+<div class="rw"><div class="dot da"></div><div class="it"><b>Centros de acopio:</b> autorizados por SEMARNAT, máx. 4°C, llevar bitácora, hasta 30 días</div></div>
+</div>
+<div>
+<div class="rw"><div class="dot dr"></div><div class="it">Separada de: áreas de pacientes, medicamentos, cocinas y comedores, sanitarios, oficinas, talleres, lavanderías</div></div>
+<div class="rw"><div class="dot dr"></div><div class="it">Techada, accesible, sin riesgo de inundación ni entrada de animales</div></div>
+<div class="rw"><div class="dot dr"></div><div class="it">Solo personal autorizado. Señalamientos visibles</div></div>
+</div>
+</div>
+</div>
+<div class="ssl">Manejo Completo — Orden Obligatorio</div>
+<div class="g4" style="margin-bottom:8px">
+<div class="tl"><div class="tn">1</div><div class="tt">Identificación</div></div>
+<div class="tl"><div class="tn">2</div><div class="tt">Envasado</div></div>
+<div class="tl"><div class="tn">3</div><div class="tt">Almacenamiento temporal</div></div>
+<div class="tl"><div class="tn">4</div><div class="tt">Recolección</div></div>
+<div class="tl"><div class="tn">5</div><div class="tt">Transporte</div></div>
+<div class="tl"><div class="tn">6</div><div class="tt">Tratamiento</div></div>
+<div class="tl"><div class="tn">7</div><div class="tt">Disposición final</div></div>
+</div>
+<div class="cd">
+<div class="ct">Transporte, Tratamiento, Disposición Final y Contingencias</div>
+<div class="g2">
+<div>
+<div class="rw"><div class="dot da"></div><div class="it"><b>Transporte:</b> vehículo cerrado hermético, sistema captar derrames, refrigeración máx. 4°C. Si ≥1,000 kg: sistema mecanizado de carga/descarga. No compactar, no mezclar. Autorización SEMARNAT obligatoria. Lavar y desinfectar contenedores cada ciclo.</div></div>
+<div class="rw"><div class="dot da"></div><div class="it"><b>Tratamiento:</b> métodos físicos o químicos que eliminen microorganismos y los hagan irreconocibles. Requiere autorización SEMARNAT y disposiciones SSA</div></div>
+</div>
+<div>
+<div class="rw"><div class="dot dg"></div><div class="it"><b>Patológicos:</b> incineración o inhumación en sitios autorizados por SSA. Excepto si se usan para fines terapéuticos o investigación</div></div>
+<div class="rw"><div class="dot dg"></div><div class="it"><b>Disposición final:</b> una vez tratados e irreconocibles → residuos no peligrosos en sitios autorizados</div></div>
+<div class="rw"><div class="dot db"></div><div class="it"><b>Programa de contingencias:</b> todo establecimiento debe tener plan para derrames, fugas y accidentes</div></div>
+</div>
+</div>
+</div>
+</div>
+
+<!-- ===== NOM-229 ===== -->
+<div id="n229" class="sec">
+<div class="sl">NOM-229-SSA1-2002 · Requisitos Técnicos para Instalaciones, Responsabilidades Sanitarias, Especificaciones Técnicas para los Equipos y Protección Radiológica en Establecimientos de Diagnóstico Médico con Rayos X</div>
+<div class="cd cb">
+<div class="ct">Principio ALARA <span class="bx bb">Concepto central de toda la norma</span></div>
+<div class="it"><b>As Low As Reasonably Achievable — Tan bajo como razonablemente sea posible.</b> Mantener la dosis mínima sin afectar la calidad de imagen. Toda la norma gira en torno a: diseño correcto, blindaje adecuado, control de dosis, protección de paciente/trabajador/público y aplicación estricta de ALARA.</div>
+</div>
+<div class="g2">
+<div class="cd">
+<div class="ct">Alcance de la Norma</div>
+<div class="rw"><div class="dot dg"></div><div class="it"><b>Aplica a:</b> equipos fijos, equipos móviles, estudios panorámicos dentales</div></div>
+<div class="rw"><div class="dot dr"></div><div class="it"><b>NO incluye:</b> odontología convencional, densitometría ósea</div></div>
+<div class="rw"><div class="dot db"></div><div class="it"><b>Protege a:</b> pacientes, POE y público general</div></div>
+<div class="rw"><div class="dot db"></div><div class="it">Todo equipo comercializado, transferido o importado debe cumplir la norma</div></div>
+</div>
+<div class="cd">
+<div class="ct">Conceptos y Tipos de Radiación</div>
+<div class="rw"><div class="dot db"></div><div class="it"><b>Haz útil:</b> radiación que sale del tubo y forma la imagen</div></div>
+<div class="rw"><div class="dot db"></div><div class="it"><b>Radiación de fuga:</b> atraviesa la coraza del tubo. Máx. <b>1 mGy/h a 1 m del foco</b>. Se mide en instalación, reinstalación o cambio de tubo</div></div>
+<div class="rw"><div class="dot db"></div><div class="it"><b>Radiación dispersa:</b> desviada tras interactuar con el paciente</div></div>
+<div class="rw"><div class="dot da"></div><div class="it"><b>Efectos deterministas:</b> al superar dosis umbral. Gravedad depende de la dosis</div></div>
+<div class="rw"><div class="dot dr"></div><div class="it"><b>Efectos estocásticos:</b> sin umbral. Probabilidad aumenta con la dosis</div></div>
+<div class="rw"><div class="dot db"></div><div class="it"><b>Factor de calidad rayos X: 1</b></div></div>
+</div>
+</div>
+<div class="cd">
+<div class="ct">Zonas, POE y Diferencias Clave</div>
+<div class="g2">
+<div>
+<div class="rw"><div class="dot db"></div><div class="it"><b>Zona controlada:</b> área con controles estrictos</div></div>
+<div class="rw"><div class="dot db"></div><div class="it"><b>Zona supervisada:</b> área con vigilancia, menor restricción</div></div>
+<div class="rw"><div class="dot db"></div><div class="it"><b>POE:</b> Personal Ocupacionalmente Expuesto</div></div>
+</div>
+<div>
+<div class="rw"><div class="dot da"></div><div class="it"><b>Exposición médica:</b> recibida por el paciente</div></div>
+<div class="rw"><div class="dot da"></div><div class="it"><b>Exposición ocupacional:</b> recibida por el trabajador durante su labor</div></div>
+<div class="rw"><div class="dot da"></div><div class="it"><b>Si colinda con vivienda:</b> no exceder 5 mSv/año</div></div>
+</div>
+</div>
+</div>
+<div class="cd ca">
+<div class="ct">Límites de Dosis POE <span class="bx ba">Memoriza todos</span></div>
+<div class="g4">
+<div class="tl"><div class="tn">ESTOCÁSTICOS</div><div class="tt">50 mSv/año</div></div>
+<div class="tl"><div class="tn">DETERMINISTAS</div><div class="tt">500 mSv</div></div>
+<div class="tl"><div class="tn">CRISTALINO</div><div class="tt">150 mSv</div></div>
+<div class="tl"><div class="tn">MANDIL PLOMADO</div><div class="tt">mín. 0.5 mm Pb</div></div>
+<div class="tl"><div class="tn">COLLARÍN TIROIDEO</div><div class="tt">0.5 mm Pb</div></div>
+<div class="tl"><div class="tn">LENTES PLOMADOS</div><div class="tt">0.2 mm Pb</div></div>
+<div class="tl"><div class="tn">EXPEDIENTE POE</div><div class="tt">Conservar 30 años</div></div>
+<div class="tl"><div class="tn">PÚBLICO (zona no ctrl.)</div><div class="tt">5 mSv/año</div></div>
+</div>
+</div>
+<div class="ssl">Requisitos del Establecimiento</div>
+<div class="cd">
+<div class="ct">Áreas e Instalaciones Obligatorias</div>
+<div class="g2">
+<div>
+<div class="rw"><div class="dot db"></div><div class="it">Sala de espera · Sala de rayos X · Consola de control</div></div>
+<div class="rw"><div class="dot db"></div><div class="it">Vestidores y sanitarios · Área de almacenamiento de película</div></div>
+<div class="rw"><div class="dot db"></div><div class="it">Cuarto oscuro · Área de interpretación · Área para medios de contraste</div></div>
+<div class="rw"><div class="dot da"></div><div class="it"><b>Aviso obligatorio:</b> cartel en sala de espera para pacientes embarazadas</div></div>
+</div>
+<div>
+<div class="rw"><div class="dot db"></div><div class="it"><b>Exterior de sala:</b> luz roja cuando equipo esté activo + letrero "Radiaciones Zona Controlada"</div></div>
+<div class="rw"><div class="dot db"></div><div class="it"><b>Interior:</b> solo un paciente a la vez</div></div>
+<div class="rw"><div class="dot db"></div><div class="it">Paciente visible desde consola. Comunicación directa con paciente</div></div>
+<div class="rw"><div class="dot db"></div><div class="it">No dirigir haz hacia consola o puertas</div></div>
+</div>
+</div>
+</div>
+<div class="g2">
+<div class="cd">
+<div class="ct">Cuarto Oscuro</div>
+<div class="rw"><div class="dot db"></div><div class="it">Sin entrada de luz</div></div>
+<div class="rw"><div class="dot db"></div><div class="it">Ventilación con <b>presión positiva</b>. Cambio de aire: <b>10 veces/día</b></div></div>
+<div class="rw"><div class="dot db"></div><div class="it">Piso anticorrosivo e impermeable</div></div>
+<div class="rw"><div class="dot db"></div><div class="it">Lámpara de seguridad a mínimo <b>1.20 m</b></div></div>
+<div class="rw"><div class="dot da"></div><div class="it">Filtro especial en mamografía. No superponer haces de luz de seguridad</div></div>
+</div>
+<div class="cd">
+<div class="ct">Almacenamiento de Película</div>
+<div class="rw"><div class="dot da"></div><div class="it">Temperatura: <b>10 a 21°C</b></div></div>
+<div class="rw"><div class="dot da"></div><div class="it">Humedad: <b>30 a 50%</b></div></div>
+<div class="rw"><div class="dot da"></div><div class="it">Película almacenada <b>de canto</b></div></div>
+<div class="rw"><div class="dot dr"></div><div class="it"><b>NO</b> dentro de sala de rayos X</div></div>
+</div>
+</div>
+<div class="cd">
+<div class="ct">Blindajes</div>
+<div class="g2">
+<div>
+<div class="rw"><div class="dot db"></div><div class="it">Diseñados con <b>memoria analítica</b> por asesor en seguridad radiológica</div></div>
+<div class="rw"><div class="dot db"></div><div class="it">Altura mínima: <b>2.1 m</b></div></div>
+<div class="rw"><div class="dot db"></div><div class="it">Materiales: plomo, concreto, concreto baritado, tabique</div></div>
+<div class="rw"><div class="dot db"></div><div class="it">Continuidad total del blindaje. Empalme de láminas de plomo: mín. <b>1 cm</b></div></div>
+</div>
+<div>
+<div class="rw"><div class="dot da"></div><div class="it">Cálculo incluye: uso de áreas adyacentes, plano, datos técnicos, carga de trabajo, factor de uso y ocupación</div></div>
+<div class="rw"><div class="dot da"></div><div class="it"><b>Verificación:</b> cámara de ionización calibrada. Medición a 30 cm fuera de la barrera y 1 m de altura. Expresar en mSv/semana</div></div>
+<div class="rw"><div class="dot dr"></div><div class="it">Si se exceden límites: instalar blindaje adicional</div></div>
+</div>
+</div>
+</div>
+<div class="ssl">Personal y Responsabilidades (Sec. 6 a 7)</div>
+<div class="cd">
+<div class="ct">Perfiles del Personal</div>
+<div class="g2">
+<div>
+<div class="rw"><div class="dot db"></div><div class="it"><b>Titular:</b> responsable legal del diseño, instalación y operación</div></div>
+<div class="rw"><div class="dot db"></div><div class="it"><b>Responsable de operación:</b> médico cirujano con cédula, especialidad en radiología y certificación vigente del Consejo Mexicano de Radiología e Imagen. Responsable solidario con el titular. Debe minimizar dosis, vigilar límites, mantener manuales y capacitar personal</div></div>
+<div class="rw"><div class="dot db"></div><div class="it"><b>Médico radiólogo:</b> título + cédula + certificación vigente. Interpreta estudios, aplica técnica adecuada</div></div>
+</div>
+<div>
+<div class="rw"><div class="dot da"></div><div class="it"><b>Técnico radiólogo:</b> cédula o diploma reconocido. Realiza estudios, aplica técnica correcta, reporta fallas, evita repeticiones</div></div>
+<div class="rw"><div class="dot da"></div><div class="it"><b>Asesor Especializado en Seguridad Radiológica:</b> permiso de SSA, experiencia mín. 1 año, cámara de ionización calibrada, dosímetros, maniquí de prueba, calibración cada 2 años</div></div>
+<div class="rw"><div class="dot da"></div><div class="it"><b>Médico solicitante:</b> verifica que el estudio sea necesario, firma con cédula, evalúa riesgo-beneficio, evita estudios repetidos</div></div>
+</div>
+</div>
+</div>
+<div class="cd">
+<div class="ct">Requisitos Administrativos (6.2)</div>
+<div class="g2">
+<div>
+<div class="rw"><div class="dot db"></div><div class="it">Licencia sanitaria de la Secretaría de Salud para operar</div></div>
+<div class="rw"><div class="dot db"></div><div class="it">Licencia sanitaria y permiso del responsable deben estar <b>visibles al público</b></div></div>
+<div class="rw"><div class="dot db"></div><div class="it">Documentación: solicitud + acta constitutiva + poder + planos + memoria de blindajes + cédula técnica + permiso de uso + manual de seguridad + programa de garantía de calidad</div></div>
+</div>
+<div>
+<div class="rw"><div class="dot da"></div><div class="it">Aviso de cambio de propietario/responsable: <b>dentro de 30 días hábiles</b></div></div>
+<div class="rw"><div class="dot da"></div><div class="it">Aviso de cierre o desmantelamiento: <b>mínimo 5 días antes</b></div></div>
+<div class="rw"><div class="dot da"></div><div class="it">Modificaciones estructurales: presentar nueva memoria de blindaje y planos</div></div>
+</div>
+</div>
+</div>
+<div class="ssl">Programa de Garantía de Calidad (Sec. 8)</div>
+<div class="cd">
+<div class="ct">Programa de Garantía de Calidad</div>
+<div class="rw"><div class="dot db"></div><div class="it"><b>Responsable principal:</b> Titular</div></div>
+<div class="rw"><div class="dot db"></div><div class="it">Incluye: pruebas de aceptación, control de calidad periódico, mantenimiento preventivo, evaluación anual, registro de resultados</div></div>
+<div class="rw"><div class="dot db"></div><div class="it">Manual de garantía de calidad disponible para todo el POE</div></div>
+<div class="rw"><div class="dot da"></div><div class="it">Si se realizan <b>más de 50 estudios diarios:</b> se requiere comité de garantía de calidad</div></div>
+<div class="rw"><div class="dot da"></div><div class="it">Debe revisarse al menos <b>una vez al año</b></div></div>
+</div>
+<div class="ssl">Adquisición de Equipo (Sec. 9) y Especificaciones Técnicas</div>
+<div class="g2">
+<div class="cd">
+<div class="ct">Radiografía Convencional</div>
+<div class="rw"><div class="dot db"></div><div class="it">Generador de <b>alta frecuencia</b></div></div>
+<div class="rw"><div class="dot db"></div><div class="it">Factores técnicos visibles desde consola antes de exponer</div></div>
+<div class="rw"><div class="dot db"></div><div class="it">Operador puede detener exposición en cualquier momento</div></div>
+<div class="rw"><div class="dot db"></div><div class="it">Límite por exposición: máx. <b>60 kWs o 600 mAs</b></div></div>
+<div class="rw"><div class="dot db"></div><div class="it">Señal visible al emitir rayos X. Señal audible al terminar</div></div>
+<div class="rw"><div class="dot da"></div><div class="it"><b>Colimación:</b> campo no excede el receptor. Centro del haz: dentro del 2% de la DFI. Campo luminoso y de radiación: coinciden con tolerancias 2-3%. Haz perpendicular con desviación máx. 1.5°</div></div>
+<div class="rw"><div class="dot da"></div><div class="it"><b>Pruebas anuales:</b> kV ±5%, tiempo ±5%, mAs ±10%, CHR mín. 2.3 mm Al a 80 kV, linealidad y reproducibilidad ±10%</div></div>
+</div>
+<div class="cd">
+<div class="ct">Fluoroscopia</div>
+<div class="rw"><div class="dot dr"></div><div class="it"><b>PROHIBIDA</b> fluoroscopia directa sin intensificador</div></div>
+<div class="rw"><div class="dot dr"></div><div class="it">NO sustituye a la radiografía simple</div></div>
+<div class="rw"><div class="dot db"></div><div class="it">Generador de alta frecuencia</div></div>
+<div class="rw"><div class="dot da"></div><div class="it">Tasa de kerma manual: máx. <b>50 mGy/min</b></div></div>
+<div class="rw"><div class="dot da"></div><div class="it">Tasa de kerma automático: máx. <b>100 mGy/min</b></div></div>
+<div class="rw"><div class="dot dg"></div><div class="it">Usar tiempo mínimo indispensable. Campo limitado al área de interés. Protección de cristalino, tiroides y gónadas</div></div>
+</div>
+<div class="cd">
+<div class="ct">Tomografía Computarizada</div>
+<div class="rw"><div class="dot db"></div><div class="it">Multicorte. Debe incluir maniquí de control</div></div>
+<div class="rw"><div class="dot db"></div><div class="it"><b>Números CT:</b> Aire: −1000 ±5 UH · Agua: 0 ±5 UH</div></div>
+<div class="rw"><div class="dot db"></div><div class="it">Calibración <b>semanal</b></div></div>
+<div class="rw"><div class="dot da"></div><div class="it"><b>Exactitudes mecánicas:</b> posición mesa error &lt;2 mm, reubicación &lt;1 mm, espesor de corte &lt;1 mm, coincidencia con luces ±1 a ±2 mm</div></div>
+<div class="rw"><div class="dot da"></div><div class="it"><b>Resolución:</b> bajo contraste 1% · alto contraste 5 pl/cm</div></div>
+</div>
+<div class="cd cr">
+<div class="ct">Mamografía <span class="bx br">Muy importante en examen</span></div>
+<div class="rw"><div class="dot dr"></div><div class="it"><b>PROHIBIDO</b> adaptar equipo convencional modificado</div></div>
+<div class="rw"><div class="dot dr"></div><div class="it">Punto focal grueso mayor a 0.4 mm: prohibido</div></div>
+<div class="rw"><div class="dot db"></div><div class="it">Equipo exclusivo para mamografía</div></div>
+<div class="rw"><div class="dot db"></div><div class="it">Generador alta frecuencia, <b>20 a 49 kV</b></div></div>
+<div class="rw"><div class="dot db"></div><div class="it">Tubo con <b>ventana de berilio</b>. Filtros de molibdeno, rodio o aluminio</div></div>
+<div class="rw"><div class="dot db"></div><div class="it">Punto focal: <b>0.1 a 0.3 mm</b></div></div>
+<div class="rw"><div class="dot da"></div><div class="it">kV ±5%. Compresión: <b>111 a 200 N</b>. Dosis glandular promedio: &lt;<b>3 mGy</b></div></div>
+<div class="rw"><div class="dot da"></div><div class="it">Uso obligatorio de compresor. Rejilla antidispersora obligatoria en proyecciones convencionales</div></div>
+<div class="rw"><div class="dot da"></div><div class="it">Cuarto oscuro: filtro especial para mamografía</div></div>
+</div>
+<div class="cd">
+<div class="ct">Panorámica Dental</div>
+<div class="rw"><div class="dot db"></div><div class="it">50 a 90 kV · 8 a 15 mA</div></div>
+<div class="rw"><div class="dot db"></div><div class="it">Debe permitir ajuste individual</div></div>
+</div>
+<div class="cd">
+<div class="ct">Equipos Móviles</div>
+<div class="rw"><div class="dot db"></div><div class="it">Alta frecuencia. Máximo 30 kW</div></div>
+<div class="rw"><div class="dot db"></div><div class="it">Solo si el paciente no puede trasladarse</div></div>
+<div class="rw"><div class="dot da"></div><div class="it">Operador a más de <b>1.8 m</b> con mandil plomado. Prohibido uso sin colimador</div></div>
+</div>
+</div>
+<div class="cd">
+<div class="ct">Importación, Donaciones e Instalación</div>
+<div class="g2">
+<div>
+<div class="rw"><div class="dot db"></div><div class="it">No se autoriza equipo prohibido en su país de origen</div></div>
+<div class="rw"><div class="dot db"></div><div class="it">Manuales en español. Certificados de libre venta. Documentos apostillados o protocolizados</div></div>
+<div class="rw"><div class="dot db"></div><div class="it">Donaciones y transferencias también deben cumplir todos los requisitos</div></div>
+</div>
+<div>
+<div class="rw"><div class="dot da"></div><div class="it">El instalador debe emitir constancia escrita de ensamblaje correcto, conservada en el manual de garantía de calidad</div></div>
+<div class="rw"><div class="dot da"></div><div class="it">Etiqueta visible en español en: generador, consola, tubo, colimador y mesa</div></div>
+<div class="rw"><div class="dot da"></div><div class="it">Un asesor en seguridad radiológica debe avalar equipos reconstruidos</div></div>
+</div>
+</div>
+</div>
+<div class="ssl">Protección del Paciente</div>
+<div class="cd">
+<div class="ct">Reglas para Proteger al Paciente</div>
+<div class="g2">
+<div>
+<div class="rw"><div class="dot db"></div><div class="it">Exposición solo con <b>prescripción médica</b></div></div>
+<div class="rw"><div class="dot dr"></div><div class="it"><b>PROHIBIDA</b> radiografía corporal total</div></div>
+<div class="rw"><div class="dot db"></div><div class="it">Limitar haz al área de interés</div></div>
+<div class="rw"><div class="dot db"></div><div class="it">Distancia foco-piel mínima: <b>30 cm</b></div></div>
+</div>
+<div>
+<div class="rw"><div class="dot da"></div><div class="it">Protección de gónadas si están a menos de <b>5 cm del campo</b></div></div>
+<div class="rw"><div class="dot da"></div><div class="it">Investigar posible embarazo. Preferir técnica alternativa en embarazadas</div></div>
+<div class="rw"><div class="dot dg"></div><div class="it"><b>Personas no indispensables</b> fuera de zona controlada durante exposición</div></div>
+</div>
+</div>
+</div>
+</div>
+
+
+<!-- ===== NOM-007 ===== -->
+<div id="n007" class="sec">
+<div class="sl">NOM-007-SSA3-2011 · Para la Organización y Funcionamiento de los Laboratorios Clínicos</div>
+<div class="g2">
+<div class="cd">
+<div class="ct">Definiciones Clave</div>
+<div class="rw"><div class="dot db"></div><div class="it"><b>Estudio de laboratorio:</b> análisis físico, químico o biológico de muestras humanas. Incluye pruebas con tiras reactivas ofrecidas al público</div></div>
+<div class="rw"><div class="dot db"></div><div class="it"><b>Laboratorio clínico:</b> establecimiento legalmente constituido que realiza análisis que apoyan diagnóstico, prevención y tratamiento</div></div>
+<div class="rw"><div class="dot db"></div><div class="it"><b>Servicios de referencia:</b> un laboratorio realiza estudios a solicitud de otro</div></div>
+</div>
+<div class="cd">
+<div class="ct">Responsable Sanitario</div>
+<div class="rw"><div class="dot db"></div><div class="it"><b>Químico:</b> mínimo 3 años de experiencia o posgrado</div></div>
+<div class="rw"><div class="dot db"></div><div class="it"><b>Médico:</b> especialista en patología clínica o posgrado en laboratorio clínico</div></div>
+<div class="rw"><div class="dot da"></div><div class="it">Aviso de Funcionamiento + Aviso de Responsable Sanitario obligatorios</div></div>
+<div class="rw"><div class="dot da"></div><div class="it">Licencias especiales si usan rayos X o material radiactivo</div></div>
+</div>
+</div>
+<div class="cd">
+<div class="ct">Principios de Atención y Elección del Laboratorio</div>
+<div class="g2">
+<div>
+<div class="rw"><div class="dot dg"></div><div class="it">Respeto a dignidad e intimidad del paciente</div></div>
+<div class="rw"><div class="dot dg"></div><div class="it">Información clara al paciente</div></div>
+<div class="rw"><div class="dot dg"></div><div class="it">Consentimiento informado en procedimientos de alto riesgo</div></div>
+<div class="rw"><div class="dot dg"></div><div class="it">Confidencialidad obligatoria</div></div>
+<div class="rw"><div class="dot dg"></div><div class="it">Investigación: consentimiento escrito ante <b>dos testigos</b></div></div>
+</div>
+<div>
+<div class="rw"><div class="dot da"></div><div class="it">El médico debe ofrecer <b>mínimo tres opciones</b> de laboratorio. No puede obligar a usar uno específico</div></div>
+<div class="rw"><div class="dot da"></div><div class="it"><b>Registros obligatorios:</b> fecha, nombre del paciente, tipo de estudio, resultado y firma del responsable</div></div>
+<div class="rw"><div class="dot da"></div><div class="it"><b>Reportes:</b> valores de referencia por edad y género. Sistema general de unidades. Datos del lab + cédula del responsable</div></div>
+</div>
+</div>
+</div>
+<div class="cd">
+<div class="ct">Funciones del Responsable Sanitario</div>
+<div class="g2">
+<div>
+<div class="rw"><div class="dot db"></div><div class="it">Reportar enfermedades de notificación obligatoria</div></div>
+<div class="rw"><div class="dot db"></div><div class="it">Notificar horarios y cambios ante Secretaría de Salud</div></div>
+<div class="rw"><div class="dot db"></div><div class="it">Notificar posibles delitos. Atender reclamaciones</div></div>
+<div class="rw"><div class="dot db"></div><div class="it">Supervisar toma y manejo de muestras</div></div>
+</div>
+<div>
+<div class="rw"><div class="dot da"></div><div class="it">Vigilar control de calidad interno y externo. Firmar resultados</div></div>
+<div class="rw"><div class="dot da"></div><div class="it">Supervisar seguridad e higiene. Garantizar capacitación continua</div></div>
+<div class="rw"><div class="dot dr"></div><div class="it"><b>PROHIBIR</b> que el personal dé opiniones médicas al paciente</div></div>
+</div>
+</div>
+</div>
+<div class="cd">
+<div class="ct">Áreas Obligatorias del Establecimiento</div>
+<div class="g2">
+<div>
+<div class="rw"><div class="dot db"></div><div class="it">Recepción y sala de espera</div></div>
+<div class="rw"><div class="dot db"></div><div class="it">Área general de toma de muestras</div></div>
+<div class="rw"><div class="dot db"></div><div class="it">Área específica para bacteriología o ginecología</div></div>
+<div class="rw"><div class="dot db"></div><div class="it">Áreas separadas para procesos incompatibles</div></div>
+</div>
+<div>
+<div class="rw"><div class="dot da"></div><div class="it">Área de lavado y esterilización</div></div>
+<div class="rw"><div class="dot da"></div><div class="it">Almacén de reactivos</div></div>
+<div class="rw"><div class="dot da"></div><div class="it">Área de RPBI</div></div>
+<div class="rw"><div class="dot da"></div><div class="it">Servicios sanitarios</div></div>
+</div>
+</div>
+</div>
+<div class="cd cb">
+<div class="ct">Organización Documental Obligatoria</div>
+<div class="g2">
+<div>
+<div class="rw"><div class="dot db"></div><div class="it">Manual de organización</div></div>
+<div class="rw"><div class="dot db"></div><div class="it">Manual de procedimientos administrativos</div></div>
+<div class="rw"><div class="dot db"></div><div class="it">Manual de métodos analíticos</div></div>
+<div class="rw"><div class="dot db"></div><div class="it">Bitácora de mantenimiento</div></div>
+<div class="rw"><div class="dot db"></div><div class="it">Manual de toma y transporte de muestras</div></div>
+</div>
+<div>
+<div class="rw"><div class="dot da"></div><div class="it">Manual de manejo de equipo</div></div>
+<div class="rw"><div class="dot da"></div><div class="it">Manual de seguridad e higiene</div></div>
+<div class="rw"><div class="dot da"></div><div class="it">Manual de manejo de RPBI</div></div>
+<div class="rw"><div class="dot da"></div><div class="it">Programa de mantenimiento</div></div>
+<div class="rw"><div class="dot da"></div><div class="it">Programa de desinfección</div></div>
+</div>
+</div>
+<div style="margin-top:7px;font-size:12px;color:var(--t2)">Todos deben estar en <b>español y actualizados</b>.</div>
+</div>
+<div class="cd">
+<div class="ct">Aseguramiento de la Calidad, Contratación e Higiene</div>
+<div class="rw"><div class="dot dg"></div><div class="it"><b>Control interno:</b> fases preanalítica, analítica y postanalítica. Participación en programas externos. Documentar acciones correctivas</div></div>
+<div class="rw"><div class="dot dg"></div><div class="it"><b>Contratos de subcontratación:</b> por escrito. Ambos laboratorios comparten responsabilidad. Resultados pueden enviarse electrónicamente con confidencialidad</div></div>
+<div class="rw"><div class="dot da"></div><div class="it">Mínimo <b>2 m² libres</b> por trabajador. Uso obligatorio de equipo de protección</div></div>
+<div class="rw"><div class="dot da"></div><div class="it"><b>Publicidad:</b> solo informativa, en español, no ofrecer tratamientos médicos</div></div>
+</div>
+<div class="ssl">Equipamiento por Áreas</div>
+<div class="g2">
+<div class="cd">
+<div class="ct">Hematología, Coagulación, Serología, Inmunología y Química Sanguínea</div>
+<div class="cs">Mobiliario: banco/silla técnico, cubeta RPBI, mueble material esterilizado, mesa de trabajo</div>
+<div class="rw"><div class="dot db"></div><div class="it">Agitador eléctrico rotatorio · Gradillas · Refrigerador con termómetro</div></div>
+<div class="rw"><div class="dot db"></div><div class="it">Agitador de pipetas de Thoma</div></div>
+<div class="rw"><div class="dot db"></div><div class="it">Cámara de Neubauer con cubreobjetos <b>20x26x0.4 mm</b></div></div>
+<div class="rw"><div class="dot db"></div><div class="it">Centrífuga de mesa: tacómetro, reloj hasta 60 min, hasta <b>4,900 rpm (4900 rpm)</b></div></div>
+<div class="rw"><div class="dot db"></div><div class="it">Centrífuga microhematocrito: <b>11,500 a 15,000 rpm</b> con freno</div></div>
+<div class="rw"><div class="dot db"></div><div class="it">Coagulómetro · Contador de células · Lector de microhematocrito</div></div>
+<div class="rw"><div class="dot db"></div><div class="it">Microscopio binocular: enfoque macro/micro, platina en cruz, revólver 4 objetivos, filtro despulido, transformador variable</div></div>
+<div class="rw"><div class="dot db"></div><div class="it">Pipetas Thoma (glóbulos blancos y rojos) · Pipeta Sahli</div></div>
+<div class="rw"><div class="dot da"></div><div class="it">Baño María con termostato · Espectrofotómetro <b>325 a 825 nm</b>, ventana 20 nm · Pipetas de volumen variable y volumétricas · Marcador de tiempo con alarma</div></div>
+</div>
+<div class="cd">
+<div class="ct">Microbiología</div>
+<div class="rw"><div class="dot dr"></div><div class="it"><b>Campana de bioseguridad</b> (obligatoria)</div></div>
+<div class="rw"><div class="dot db"></div><div class="it">Estufa de cultivo <b>20 a 65°C</b> con circulación de aire</div></div>
+<div class="rw"><div class="dot db"></div><div class="it">Mechero de acero inoxidable con regulador</div></div>
+<div class="rw"><div class="dot db"></div><div class="it">Refrigerador con termómetro · Marcador de tiempo con alarma · Pipetas de volumen variable</div></div>
+</div>
+<div class="cd">
+<div class="ct">Parasitología</div>
+<div class="rw"><div class="dot db"></div><div class="it">Asa de alambre</div></div>
+<div class="rw"><div class="dot db"></div><div class="it">Centrífuga</div></div>
+<div class="rw"><div class="dot db"></div><div class="it">Mechero inoxidable con regulador</div></div>
+</div>
+<div class="cd">
+<div class="ct">Toma Ginecológica</div>
+<div class="rw"><div class="dot db"></div><div class="it">Banqueta ajustable</div></div>
+<div class="rw"><div class="dot db"></div><div class="it">Espejo Graves en varias medidas</div></div>
+<div class="rw"><div class="dot db"></div><div class="it">Lámpara direccionable</div></div>
+<div class="rw"><div class="dot db"></div><div class="it">Mesa de exploración ginecológica</div></div>
+<div class="rw"><div class="dot db"></div><div class="it">Mesa Pasteur o equivalente</div></div>
+</div>
+<div class="cd">
+<div class="ct">Toma de Muestras Sanguíneas</div>
+<div class="rw"><div class="dot db"></div><div class="it">Asiento con respaldo para paciente</div></div>
+<div class="rw"><div class="dot db"></div><div class="it">Contenedor rígido para punzocortantes</div></div>
+<div class="rw"><div class="dot db"></div><div class="it">Cubeta para RPBI</div></div>
+<div class="rw"><div class="dot db"></div><div class="it">Repisa descansa brazo o mesa con cojín</div></div>
+<div class="rw"><div class="dot db"></div><div class="it">Torundero con tapa</div></div>
+</div>
+<div class="cd">
+<div class="ct">Lavado, Esterilización o Sanitización</div>
+<div class="rw"><div class="dot db"></div><div class="it">Autoclave</div></div>
+<div class="rw"><div class="dot db"></div><div class="it">Canastilla para transporte de material</div></div>
+<div class="rw"><div class="dot db"></div><div class="it">Cubeta para RPBI · Mueble para material esterilizado</div></div>
+<div class="rw"><div class="dot db"></div><div class="it">Mesa de trabajo · Repisas · Tarja</div></div>
+</div>
+</div>
+</div>
+
+
+<!-- ===== NOM-240 ===== -->
+<div id="n240" class="sec">
+<div class="sl">NOM-240-SSA1-2012 · Instalación y Operación de la Tecnovigilancia</div>
+<div class="g2">
+<div class="cd">
+<div class="ct">Objetivo y Campo de Aplicación</div>
+<div class="rw"><div class="dot db"></div><div class="it">Garantizar que el dispositivo médico funcione según su intención de uso autorizada</div></div>
+<div class="rw"><div class="dot db"></div><div class="it">Detectar incidentes adversos, reducir riesgo de recurrencia, proteger al paciente</div></div>
+<div class="rw"><div class="dot db"></div><div class="it"><b>Obligatoria para:</b> instituciones del SNS, profesionales, titulares de registro sanitario, distribuidores, comercializadores, establecimientos que vendan insumos, unidades de investigación y usuarios</div></div>
+<div class="rw"><div class="dot da"></div><div class="it"><b>Vigencia:</b> 180 días naturales después de publicación en DOF</div></div>
+</div>
+<div class="cd">
+<div class="ct">Diferencias Esenciales</div>
+<div class="rw"><div class="dot dr"></div><div class="it"><b>Incidente adverso:</b> producto en uso con paciente. Evento comprobado con relación causal</div></div>
+<div class="rw"><div class="dot da"></div><div class="it"><b>Queja de calidad:</b> falla detectada sin contacto con paciente</div></div>
+<div class="rw"><div class="dot db"></div><div class="it"><b>Error de uso:</b> sí se notifica al CNFV si genera daño grave o requiere acción de seguridad de campo</div></div>
+<div class="rw"><div class="dot dz"></div><div class="it"><b>Uso anormal:</b> NO se notifica al CNFV pero sí se investiga internamente. Se protege identidad del usuario</div></div>
+</div>
+</div>
+<div class="cd">
+<div class="ct">Definiciones Clave</div>
+<div class="g2">
+<div>
+<div class="rw"><div class="dot db"></div><div class="it"><b>Acción correctiva:</b> elimina causa de una no conformidad ya detectada</div></div>
+<div class="rw"><div class="dot dr"></div><div class="it"><b>Acción correctiva de seguridad de campo:</b> reduce riesgo de muerte o deterioro grave. Puede incluir advertencias o retiro del mercado</div></div>
+<div class="rw"><div class="dot db"></div><div class="it"><b>Acción preventiva:</b> evita que ocurra una no conformidad potencial</div></div>
+<div class="rw"><div class="dot dr"></div><div class="it"><b>Amenaza grave para la salud pública:</b> riesgo inminente de muerte o lesión grave, o incremento inusual en incidencia</div></div>
+<div class="rw"><div class="dot da"></div><div class="it"><b>Incidente adverso previsto:</b> ya identificado en análisis de riesgo inicial</div></div>
+<div class="rw"><div class="dot da"></div><div class="it"><b>Incidente adverso imprevisto:</b> no contemplado en análisis de riesgo inicial</div></div>
+</div>
+<div>
+<div class="rw"><div class="dot da"></div><div class="it"><b>Mal funcionamiento:</b> no cumple intención de uso aun siguiendo instrucciones</div></div>
+<div class="rw"><div class="dot da"></div><div class="it"><b>Riesgo:</b> probabilidad de daño + severidad del daño</div></div>
+<div class="rw"><div class="dot db"></div><div class="it"><b>Tecnovigilancia:</b> identifica, evalúa y previene incidentes adversos. Se basa en notificación, registro y análisis sistemático</div></div>
+<div class="rw"><div class="dot db"></div><div class="it"><b>Unidad de tecnovigilancia:</b> área responsable de vigilar seguridad del dispositivo</div></div>
+<div class="rw"><div class="dot db"></div><div class="it"><b>Abreviaturas:</b> COFEPRIS, CNFV, FEUM, PNO</div></div>
+</div>
+</div>
+</div>
+<div class="cd">
+<div class="ct">Principios Clave</div>
+<div class="rw"><div class="dot dg"></div><div class="it">Informar ante duda</div></div>
+<div class="rw"><div class="dot dg"></div><div class="it">No usar información para juzgar al usuario</div></div>
+<div class="rw"><div class="dot dg"></div><div class="it">Evaluador debe estar calificado</div></div>
+<div class="rw"><div class="dot dg"></div><div class="it">Toda información debe ser verificable y trazable</div></div>
+</div>
+<div class="cd">
+<div class="ct">Responsabilidades</div>
+<div class="g2">
+<div>
+<div class="rw"><div class="dot db"></div><div class="it"><b>CNFV:</b> define políticas nacionales y coordina comunicación</div></div>
+<div class="rw"><div class="dot db"></div><div class="it"><b>Centros Estatales:</b> notifican al CNFV y envían copia al titular del registro</div></div>
+<div class="rw"><div class="dot db"></div><div class="it"><b>Centros Institucionales:</b> responsable profesional de salud, pueden tener comité de tecnovigilancia</div></div>
+</div>
+<div>
+<div class="rw"><div class="dot da"></div><div class="it"><b>Titular del registro:</b> implementa tecnovigilancia. Tiene análisis de riesgo documentado. Notifica por escrito al CNFV. Conserva registros mínimo <b>5 años o 1 año posterior a vida útil</b>. Designa responsable formal ante CNFV. Mantiene PNO actualizados para: recibir reportes, registrar incidentes, investigar causas, validar datos, detectar duplicados</div></div>
+</div>
+</div>
+</div>
+<div class="cd cb">
+<div class="ct">Los 3 Criterios para Notificar — Todos deben cumplirse <span class="bx bb">Clave de examen</span></div>
+<div class="g3">
+<div class="tl"><div class="tn">CRITERIO 1</div><div class="tt">Ocurrió en México</div></div>
+<div class="tl"><div class="tn">CRITERIO 2</div><div class="tt">Existe relación causal con el dispositivo</div></div>
+<div class="tl"><div class="tn">CRITERIO 3</div><div class="tt">Resultado grave: muerte · deterioro grave · riesgo potencial de muerte · amenaza a salud pública · daño fetal o anomalías congénitas</div></div>
+</div>
+<div style="margin-top:7px;font-size:12px;color:var(--bl)">Debe notificarse incluso si hubo intervención oportuna que evitó el daño grave.</div>
+</div>
+<div class="cd ca">
+<div class="ct">Plazos de Notificación <span class="bx ba">Memoriza: 2 · 10 · 30 · 6 meses</span></div>
+<div class="g4">
+<div class="tl"><div class="tn">AMENAZA GRAVE SALUD PÚBLICA</div><div class="tt">2 días hábiles</div><div class="td">desde confirmación</div></div>
+<div class="tl"><div class="tn">MUERTE O DETERIORO GRAVE</div><div class="tt">10 días naturales</div><div class="td">desde confirmación</div></div>
+<div class="tl"><div class="tn">OTROS INCIDENTES (numeral 7)</div><div class="tt">30 días naturales</div><div class="td">desde confirmación</div></div>
+<div class="tl"><div class="tn">REPORTE SEGUIMIENTO Y FINAL</div><div class="tt">Máximo 6 meses</div><div class="td">Prórroga equivalente al primer periodo si se solicita</div></div>
+</div>
+</div>
+<div class="cd">
+<div class="ct">Excepciones — Cuándo NO notificar</div>
+<div class="g2">
+<div>
+<div class="rw"><div class="dot dz"></div><div class="it">Falla detectada antes del uso</div></div>
+<div class="rw"><div class="dot dz"></div><div class="it">Causa raíz es condición médica del paciente y el dispositivo funcionó correctamente</div></div>
+<div class="rw"><div class="dot dz"></div><div class="it">Vida útil vencida</div></div>
+</div>
+<div>
+<div class="rw"><div class="dot dz"></div><div class="it">Sistema de alarma evitó el daño</div></div>
+<div class="rw"><div class="dot dz"></div><div class="it">Riesgo bajo ya documentado y aceptable</div></div>
+<div class="rw"><div class="dot dz"></div><div class="it">Incidentes previstos: claramente descritos en instructivo, clínicamente aceptables, documentados en expediente maestro</div></div>
+</div>
+</div>
+</div>
+<div class="cd">
+<div class="ct">Informe de Tecnovigilancia (Renovación cada 5 años)</div>
+<div class="g2">
+<div>
+<div class="rw"><div class="dot db"></div><div class="it">Monografía del producto</div></div>
+<div class="rw"><div class="dot db"></div><div class="it">Clase de riesgo I, II o III · Número de registro sanitario · Periodo evaluado</div></div>
+<div class="rw"><div class="dot db"></div><div class="it">Número total de incidentes · Número de incidentes graves · Incidentes imprevistos</div></div>
+</div>
+<div>
+<div class="rw"><div class="dot da"></div><div class="it">Unidades comercializadas por año · Estimación de pacientes expuestos</div></div>
+<div class="rw"><div class="dot da"></div><div class="it">Alertas y acciones correctivas · Resultados clínicos</div></div>
+<div class="rw"><div class="dot dr"></div><div class="it">Se entrega mínimo <b>3 meses antes</b> de solicitar renovación</div></div>
+</div>
+</div>
+</div>
+<div class="ssl">Fuentes de Información, Acceso al Dispositivo y Tendencias</div>
+<div class="cd">
+<div class="ct">Fuentes de Información (Sec. 10) y Acceso al Dispositivo (Sec. 11)</div>
+<div class="g2">
+<div>
+<div class="rw"><div class="dot db"></div><div class="it"><b>Fuentes:</b> estudios post comercialización, análisis de riesgos de diseño, estudios clínicos, información de fabricación/almacenamiento/venta/uso, análisis de tendencias, comunicados de autoridades internacionales</div></div>
+<div class="rw"><div class="dot db"></div><div class="it">La vigilancia no depende solo del reporte. Depende del <b>análisis integral de datos</b></div></div>
+</div>
+<div>
+<div class="rw"><div class="dot da"></div><div class="it">El titular puede contactar al usuario y solicitar el dispositivo o envase para evaluación</div></div>
+<div class="rw"><div class="dot da"></div><div class="it">El usuario debe entregar muestras cuando sea posible. Se verifica funcionalidad</div></div>
+<div class="rw"><div class="dot da"></div><div class="it">Debe existir constancia formal de entrega</div></div>
+</div>
+</div>
+</div>
+<div class="cd">
+<div class="ct">Apéndice A — Análisis de Tendencias</div>
+<div class="rw"><div class="dot db"></div><div class="it"><b>Objetivo:</b> detectar aumento significativo en tasa de incidentes. Si el riesgo es grave, se actúa de inmediato sin esperar acumulación</div></div>
+<div class="rw"><div class="dot db"></div><div class="it"><b>Cuándo se informa:</b> aumento significativo de incidentes obligatorios, de incidentes antes exentos, o cambio en tasa de notificación periódica</div></div>
+<div class="rw"><div class="dot db"></div><div class="it"><b>Fórmula:</b> i = n/d (n = número incidentes, d = volumen/exposición). IB = punto de comparación. IT = umbral</div></div>
+<div class="rw"><div class="dot da"></div><div class="it">Depende de: tipo de dispositivo, clase de riesgo, volumen, si es reutilizable o de un solo uso. Se usan métodos estadísticos válidos. El CNFV puede exigir justificación</div></div>
+<div class="rw"><div class="dot da"></div><div class="it">El fabricante tiene todos los datos del mercado, el CNFV no. Por eso debe informar cambios relevantes</div></div>
+<div class="rw"><div class="dot dg"></div><div class="it"><b>Al detectarse tendencia:</b> informar al CNFV → iniciar CAPA → eliminar causa raíz → regresar al nivel anterior de incidencia</div></div>
+</div>
+</div>
+
+<!-- ===== NOM-016 ===== -->
+<div id="n016" class="sec">
+<div class="sl">NOM-016-SSA3-2012 · Que Establece las Características Mínimas de Infraestructura y Equipamiento de Hospitales y Consultorios de Atención Médica Especializada</div>
+<div class="cd">
+<div class="ct">Disposiciones Generales para Hospitales (5.1)</div>
+<div class="g2">
+<div>
+<div class="rw"><div class="dot db"></div><div class="it">Licencia sanitaria o aviso de funcionamiento</div></div>
+<div class="rw"><div class="dot db"></div><div class="it">Responsable sanitario médico acorde al perfil</div></div>
+<div class="rw"><div class="dot db"></div><div class="it">Permiso sanitario para construcción o remodelación</div></div>
+<div class="rw"><div class="dot db"></div><div class="it">Identificación de tuberías por color normativo</div></div>
+<div class="rw"><div class="dot db"></div><div class="it">Pisos antiderrapantes. Superficies lisas, lavables, sin acumulación de polvo</div></div>
+</div>
+<div>
+<div class="rw"><div class="dot da"></div><div class="it">Accesibilidad para adultos mayores y personas con discapacidad</div></div>
+<div class="rw"><div class="dot da"></div><div class="it">Suministro ininterrumpido de fluidos y gases</div></div>
+<div class="rw"><div class="dot da"></div><div class="it">Mantenimiento preventivo y correctivo con bitácora</div></div>
+<div class="rw"><div class="dot da"></div><div class="it">Capacitación documentada del personal que opera equipos</div></div>
+<div class="rw"><div class="dot da"></div><div class="it">Prohibido usar extensiones convencionales para equipo electromédico</div></div>
+</div>
+</div>
+</div>
+<div class="cd">
+<div class="ct">Definiciones Clave — Zonas y Áreas</div>
+<div class="g3">
+<div class="tl"><div class="tn">ÁREA GRIS</div><div class="tt">Semirrestringida</div><div class="td">Uniforme quirúrgico obligatorio. Control estricto de asepsia.</div></div>
+<div class="tl"><div class="tn">ÁREA NEGRA</div><div class="tt">No restringida</div><div class="td">Circulación general. Sin restricciones especiales.</div></div>
+<div class="tl"><div class="tn">PASILLO BLANCO</div><div class="tt">Restringida</div><div class="td">Solo personal autorizado. Uniforme quirúrgico obligatorio.</div></div>
+<div class="tl"><div class="tn">ÁREA TRANSFERENCIA</div><div class="tt">Transición</div><div class="td">Control físico del paso entre zonas de distinto nivel de asepsia.</div></div>
+<div class="tl"><div class="tn">CEyE</div><div class="tt">Esterilización Central</div><div class="td">Lavado, preparación, esterilización y distribución de material estéril. Circulación restringida.</div></div>
+<div class="tl"><div class="tn">CENTRAL DE ENFERMERAS</div><div class="tt">Organización</div><div class="td">Organización de cuidados y órdenes médicas. Apoyo directo a hospitalización.</div></div>
+</div>
+</div>
+<div class="ssl">Central de Gases (6.3)</div>
+<div class="cd">
+<div class="ct">Requisitos de la Central de Gases</div>
+<div class="g2">
+<div>
+<div class="rw"><div class="dot db"></div><div class="it"><b>Ubicación:</b> exterior del edificio, alejada de calor y electricidad, acceso seguro para carga/descarga</div></div>
+<div class="rw"><div class="dot db"></div><div class="it">Techada, ventilada, piso de cemento, área delimitada. Sin rampa de asfalto</div></div>
+<div class="rw"><div class="dot dr"></div><div class="it">Prohibido fumar, prohibido aceites minerales. Acceso restringido</div></div>
+</div>
+<div>
+<div class="rw"><div class="dot dg"></div><div class="it"><b>Color verde para oxígeno</b> (manifold exclusivo)</div></div>
+<div class="rw"><div class="dot db"></div><div class="it"><b>Color azul para óxido nitroso</b> (manifold si aplica)</div></div>
+<div class="rw"><div class="dot da"></div><div class="it">Sensores de presión con alarma sonora y luminosa. Mínimo <b>2 alarmas:</b> una en central y otra en área estratégica</div></div>
+</div>
+</div>
+</div>
+<div class="ssl">Unidad Quirúrgica</div>
+<div class="cd">
+<div class="ct">Sala de Operaciones</div>
+<div class="g2">
+<div>
+<div class="rw"><div class="dot db"></div><div class="it">Curvas sanitarias en muros y piso. Superficies lisas y lavables</div></div>
+<div class="rw"><div class="dot db"></div><div class="it">Ventilación artificial: aire inyectado arriba, extraído abajo</div></div>
+<div class="rw"><div class="dot dr"></div><div class="it"><b>20 a 25 cambios de aire por hora. Sin recirculación</b></div></div>
+<div class="rw"><div class="dot db"></div><div class="it">Instalación fija de O₂, óxido nitroso y aire comprimido</div></div>
+<div class="rw"><div class="dot db"></div><div class="it">Puertas de doble abatimiento con mirilla</div></div>
+</div>
+<div>
+<div class="rw"><div class="dot da"></div><div class="it"><b>Recuperación postanestésica:</b> ubicada en área gris. Mín. <b>1 cama por quirófano</b>. Tomas de O₂ y aire. Equipo de aspiración. Tarja para lavado de instrumental</div></div>
+<div class="rw"><div class="dot da"></div><div class="it"><b>CEyE:</b> área de lavado, preparación, esterilización, SubCEyE. Ventanilla a circulación blanca y negra. Mínimo un autoclave. Instalación que permita mantenimiento sin ingresar</div></div>
+</div>
+</div>
+</div>
+<div class="ssl">Unidad de Obstetricia y Tocoquirúrgica</div>
+<div class="cd">
+<div class="ct">Unidad de Obstetricia — Áreas Mínimas</div>
+<div class="g2">
+<div>
+<div class="rw"><div class="dot db"></div><div class="it">Valoración obstétrica (independiente de urgencias, comunicación directa con labor, baño con regadera)</div></div>
+<div class="rw"><div class="dot db"></div><div class="it">Preparación · Labor · Expulsión · Recuperación · Central de enfermeras</div></div>
+<div class="rw"><div class="dot db"></div><div class="it">Cuarto séptico · Cuarto de aseo</div></div>
+</div>
+<div>
+<div class="rw"><div class="dot da"></div><div class="it"><b>Sala de labor:</b> cubículos con cama-camilla, O₂ fijo en cada cubículo, divisiones antibacterianas, privacidad garantizada</div></div>
+<div class="rw"><div class="dot da"></div><div class="it"><b>Sala de expulsión:</b> O₂ fijo + aspiración controlada fija. Lavabo obstetras contiguo</div></div>
+<div class="rw"><div class="dot da"></div><div class="it"><b>Unidad Tocoquirúrgica:</b> cercana a labor, independiente de otras salas, igual infraestructura a quirófano estándar, incluye equipo rayos X móvil</div></div>
+</div>
+</div>
+</div>
+<div class="ssl">Hospitalización, UCI y Urgencias</div>
+<div class="g2">
+<div class="cd">
+<div class="ct">Hospitalización Adultos — Por cama</div>
+<div class="rw"><div class="dot db"></div><div class="it">1 toma de oxígeno</div></div>
+<div class="rw"><div class="dot db"></div><div class="it">1 toma de aire comprimido por cada 2 camas</div></div>
+<div class="rw"><div class="dot db"></div><div class="it">1 toma de aspiración controlada</div></div>
+<div class="rw"><div class="dot db"></div><div class="it">Sistema comunicación bidireccional + llamado de emergencia</div></div>
+<div class="rw"><div class="dot da"></div><div class="it">1 sanitario y 1 regadera por cada 6 camas</div></div>
+<div class="rw"><div class="dot da"></div><div class="it">Mín. 6 circulaciones de aire y 2 recambios/hora</div></div>
+<div class="rw"><div class="dot da"></div><div class="it">Cuarto de aislamiento con filtro. Aire con filtros de alta eficiencia</div></div>
+<div class="rw"><div class="dot dg"></div><div class="it"><b>Pediatría:</b> además baño de artesa para neonatos y lactantes, sanitarios adaptados</div></div>
+</div>
+<div class="cd">
+<div class="ct">UCI — Por cubículo</div>
+<div class="rw"><div class="dr"></div><div class="it"><b>16 contactos grado médico</b> mínimo por cubículo</div></div>
+<div class="rw"><div class="dot db"></div><div class="it">2 tomas fijas de oxígeno</div></div>
+<div class="rw"><div class="dot db"></div><div class="it">1 toma de aire comprimido</div></div>
+<div class="rw"><div class="dot db"></div><div class="it">2 tomas de aspiración controlada</div></div>
+<div class="rw"><div class="dot db"></div><div class="it">Canastilla con frasco empotrado por cama</div></div>
+<div class="rw"><div class="dot db"></div><div class="it">Contactos diferenciados por fuente y voltaje</div></div>
+<div class="rw"><div class="dot da"></div><div class="it">Filtro: lavabo + jabón germicida + gel isopropílico + toallas desechables</div></div>
+<div class="rw"><div class="dot da"></div><div class="it">Cuarto séptico cercano con tarja y repisas inoxidables</div></div>
+</div>
+</div>
+<div class="cd">
+<div class="ct">Servicio de Urgencias</div>
+<div class="rw"><div class="dot db"></div><div class="it"><b>Ubicación:</b> planta baja, acceso directo ambulancias/peatones, señalización visible</div></div>
+<div class="g2">
+<div>
+<div class="rw"><div class="dot db"></div><div class="it">Estación de camillas y sillas de ruedas</div></div>
+<div class="rw"><div class="dot db"></div><div class="it">Módulo de recepción y control</div></div>
+<div class="rw"><div class="dot db"></div><div class="it">Consultorios de valoración (entrevista + exploración)</div></div>
+<div class="rw"><div class="dot db"></div><div class="it">Área de observación con cubículos</div></div>
+<div class="rw"><div class="dot db"></div><div class="it">Área de descontaminación (si atiende trauma)</div></div>
+</div>
+<div>
+<div class="rw"><div class="dot da"></div><div class="it">Área de hidratación (si atiende pediatría)</div></div>
+<div class="rw"><div class="dot da"></div><div class="it">Sala de choque · Central de enfermeras · Sala de curaciones</div></div>
+<div class="rw"><div class="dot da"></div><div class="it">Sala de espera con sanitario · Sanitarios para personal</div></div>
+</div>
+</div>
+</div>
+<div class="ssl">Otros Servicios, Consultorios y Apéndices Clave</div>
+<div class="g2">
+<div class="cd">
+<div class="ct">Otros Servicios</div>
+<div class="rw"><div class="dot db"></div><div class="it"><b>Inhaloterapia:</b> área ambulatoria, limpieza de equipos, guarda de insumos, funciona 24 h, cercano a urgencias</div></div>
+<div class="rw"><div class="dot db"></div><div class="it"><b>Rehabilitación:</b> preferente planta baja, terapia física, hidroterapia (baño remolino), electroterapia (diatermia, ultrasonido terapéutico), mecanoterapia</div></div>
+<div class="rw"><div class="dot db"></div><div class="it"><b>Farmacia:</b> mostrador, anaqueles, almacén, mueble con cerradura para controlados, refrigerador</div></div>
+<div class="rw"><div class="dot db"></div><div class="it"><b>Dietología:</b> planta baja, cocina, refrigeración, rutas sin interferir atención médica</div></div>
+<div class="rw"><div class="dot db"></div><div class="it"><b>Hospital seguro:</b> diseño con criterios de reducción de vulnerabilidad, manuales para emergencias y desastres</div></div>
+</div>
+<div class="cd">
+<div class="ct">Consultorios de Especialidad</div>
+<div class="rw"><div class="dot db"></div><div class="it"><b>Tipo I:</b> entrevista y exploración</div></div>
+<div class="rw"><div class="dot db"></div><div class="it"><b>Tipo II:</b> incluye sanitario para paciente (Gineco-Obstetricia, Nefrología, Proctología)</div></div>
+<div class="rw"><div class="dot db"></div><div class="it"><b>Tipo III:</b> incluye locales anexos para diagnóstico o tratamiento (Dermatología)</div></div>
+<div class="rw"><div class="dot da"></div><div class="it">Sala de espera mínimo <b>6 lugares</b> por consultorio. Sanitarios separados H/M. Botiquín de urgencias en independientes</div></div>
+<div class="rw"><div class="dot da"></div><div class="it"><b>Estomatología:</b> instrumental por subespecialidad: Endodoncia (limas, fotocurado), Paradoncia (sonda periodontal), Ortodoncia (arcos nitinol), Implantología (rayos X)</div></div>
+</div>
+</div>
+<div class="cd">
+<div class="ct">Apéndices Destacados — Equipamiento Específico</div>
+<div class="g2">
+<div>
+<div class="rw"><div class="dot db"></div><div class="it"><b>Apéndice G — Central Enfermeras:</b> carro rojo con desfibrilador, laringoscopio (curvas 3,4,5 y rectas 3,4,5 adulto; 00,0,1,2 pediátrico/neonato), marcapasos externo transitorio, tabla compresiones 60x50 cm ±10%, tanque O₂ tamaño E</div></div>
+<div class="rw"><div class="dot db"></div><div class="it"><b>Apéndice H — Quirófano:</b> mesa quirúrgica, mesa Mayo, lámpara doble quirúrgica, monitor ECG+presión+temperatura+oxímetro, unidad electroquirúrgica, aspirador regulable, equipo de anestesia</div></div>
+<div class="rw"><div class="dot db"></div><div class="it"><b>Apéndice E — Mamografía:</b> equipo de radiodiagnóstico de mama + lámpara de haz dirigible</div></div>
+<div class="rw"><div class="dot db"></div><div class="it"><b>Apéndice D — Tomografía:</b> tomógrafo computarizado, cámara multiformato, portavenoclisis rodable</div></div>
+</div>
+<div>
+<div class="rw"><div class="dot da"></div><div class="it"><b>Apéndice K — Obstetricia:</b> estetoscopio de Pinard en labor, báscula pesabebés + aspirador portátil + reloj con segundero en expulsión</div></div>
+<div class="rw"><div class="dot da"></div><div class="it"><b>Apéndice M — UCI:</b> cama hidráulica multiposiciones, ventilador mecánico de presión y volumen</div></div>
+<div class="rw"><div class="dot da"></div><div class="it"><b>Apéndices V-AJ:</b> por especialidad: Oftalmología (lámpara hendidura, tonómetro, foróptero), ORL (microscopio, otoscopio), Ortopedia (sierra Stryker), Urología (cistouretroscopio)</div></div>
+<div class="rw"><div class="dot da"></div><div class="it"><b>Vigencia:</b> 60 días desde publicación. Sustituye NOM-197-SSA1-2000</div></div>
+</div>
+</div>
+</div>
+
+<div class="ssl">Apéndices Completos NOM-016 — A hasta AK</div>
+<div class="g2">
+<div class="cd">
+<div class="ct">Apéndice A — Lab. Citología</div>
+<div class="cs">Mobiliario:</div>
+<div class="it">Asiento · Bote municipal (no rojo/amarillo) · Bote RPBI rojo · Dispensador jabón líquido · Mesa alta de trabajo con tarja · Mesa de exploración con pierneras y taloneras · Mesa baja para microscopio con control de iluminación ambiental · Sistema de archivo para documentos · Sistema de archivo para laminillas</div>
+<div class="cs" style="margin-top:6px">Equipo:</div>
+<div class="it">Centrífuga · Espejos vaginales (varios tamaños) · Lámpara haz dirigible · Microscopio binocular ocular 10x campo amplio, objetivos 3.2x, 10x, 40x e inmersión · Rejillas para tubos de centrífuga</div>
+<div class="cs" style="margin-top:6px">Accesorios:</div>
+<div class="it">Cajas de tinción con gradillas · Tubos de ensayo 5 ml y 10 ml para centrífuga</div>
+</div>
+<div class="cd">
+<div class="ct">Apéndice B — Lab. Histopatología</div>
+<div class="cs">Mobiliario:</div>
+<div class="it">Asiento · Bote municipal · Bote RPBI rojo · Dispensador jabón líquido · Mesa alta con tarja · Mesa baja para microscopio · Sistema de archivo documentos y laminillas</div>
+<div class="cs" style="margin-top:6px">Equipo:</div>
+<div class="it">Microscopio binocular ocular 10x, objetivos 3.2x, 10x, 40x e inmersión · Microtomo para muestras en parafina · Microtomo para corte por congelación · Sistema de inclusión en parafina</div>
+<div class="cs" style="margin-top:6px">Accesorios:</div>
+<div class="it">Cajas de tinción con gradillas</div>
+</div>
+<div class="cd">
+<div class="ct">Apéndice C — Rayos X (C.1 a C.5)</div>
+<div class="cs">C.1 Gabinete — Mobiliario:</div>
+<div class="it">Alacena alta · Área de disparador · Banqueta de altura · Botes municipal y RPBI · Mesa para carga/descarga de chasis · Riel portavenoclisis</div>
+<div class="cs" style="margin-top:4px">C.1 Equipo:</div>
+<div class="it">Chasis con rejilla incluida · Chasis con pantalla intensificadora universal · Equipo de radiodiagnóstico con soporte de tubo, seriógrafo (con intensificador si incluye fluoroscopia), bucky vertical · Espesómetro graduado en cm o pulgadas · Lámpara haz dirigible · Mampara protección con vidrio plomoso · Mesa fija horizontal con bucky integrado y portachasis · Portavenoclisis rodable</div>
+<div class="cs" style="margin-top:4px">C.2 Medios de Contraste:</div>
+<div class="it">Despachador toallas · Dispensador jabón germicida · Gabinete universal · Mesa alta con tarja · Portavenoclisis rodable</div>
+<div class="cs" style="margin-top:4px">C.3 Cuarto Oscuro:</div>
+<div class="it">Mesa alta para placas · Soporte portaplaca · Lámpara de seguridad con filtros · Revelador automático o manual · Sistema de secado (si revelado manual) · Sistema marcar placas · Tanque de revelado manual · Sistema extracción de aire</div>
+<div class="cs" style="margin-top:4px">C.4 Criterio: Negatoscopio · C.5 Interpretación: Lámpara de luz intensa + Negatoscopio</div>
+</div>
+<div class="cd">
+<div class="ct">Apéndice D — Tomografía · E — Mamografía · F — Ultrasonido</div>
+<div class="cs">D — Sala de control:</div>
+<div class="it">Asiento · Escritorio · Mesa Pasteur · Cámara multiformato · Lámpara haz dirigible · Portavenoclisis rodable · Tomógrafo computarizado</div>
+<div class="cs" style="margin-top:4px">E — Mamografía:</div>
+<div class="it">Asiento · Bote municipal · Equipo de radiodiagnóstico de mama · Lámpara haz dirigible</div>
+<div class="cs" style="margin-top:4px">F — Ultrasonido:</div>
+<div class="it">Asiento · Gabinete universal · Equipo completo de ultrasonido con unidad de registro de imágenes</div>
+</div>
+<div class="cd">
+<div class="ct">Apéndice G — Central de Enfermeras (completo)</div>
+<div class="cs">Mobiliario:</div>
+<div class="it">Asiento · Bote municipal · Bote RPBI rojo · Carro de curación · Despachador toallas · Lavabo · Mesa alta con tarja · Mesa Mayo con charola · Mesa Pasteur · Mostrador escritorio · Mueble guarda equipo e insumos · Sistema portaexpedientes · Surtidor de jabón</div>
+<div class="cs" style="margin-top:4px">Carro rojo (según grupo etario):</div>
+<div class="it">Bolsa reanimación con reservorio y mascarilla · Conexión O₂ · Desfibrilador con monitor (cable 3 puntas y electrodos) · Focos laringoscopio · Guía de cobre · Hojas curvas adulto 3,4,5 y pediátrico/neonato 00,0,1,2 · Hojas rectas adulto 3,4,5 y pediátrico/neonato 00,0,1,2 · Mango laringoscopio adulto o pediátrico · Marcapasos externo transitorio · Mascarilla O₂ según edad · Poste portavenoclisis ajustable · Tabla para compresiones cardíacas 60 x 50 cm ±10% · Tanque O₂ tamaño E con manómetro y regulador</div>
+<div class="cs" style="margin-top:4px">Además:</div>
+<div class="it">Caja de Doayan · Caja para desinfección de instrumental · Equipo de curaciones · Esfigmomanómetro aneroide · Estetoscopio · Estuche de diagnóstico con oftalmoscopio · Lebrillos · Lámpara haz dirigible · Pinza de traslado · Portavenoclisis rodable · Termómetro · Torundero</div>
+</div>
+<div class="cd">
+<div class="ct">Apéndice H — Unidad Quirúrgica (completo)</div>
+<div class="cs">H.1 Sala de Operaciones — Mobiliario:</div>
+<div class="it">Asiento · Asiento giratorio con respaldo · Banqueta de altura · Bote municipal · Bote RPBI · Brazo giratorio · Cubeta acero inoxidable 12 L · Mesa carro anestesiólogo · Mesa Mayo · Mesa quirúrgica · Mesa riñón · Mesa transportadora · Portacubeta rodable · Portalebrillo doble · Riel portavenoclisis</div>
+<div class="cs" style="margin-top:4px">H.1 Equipo:</div>
+<div class="it">Aspirador regulable · Equipo para anestesia · Estetoscopio · Esfigmomanómetro · Lámpara portátil de emergencia · Lámpara doble quirúrgica · Monitor ECG + presión no invasiva + temperatura + oxímetro · Negatoscopio · Reloj con segundero · Unidad electroquirúrgica</div>
+<div class="cs" style="margin-top:4px">H.2 Recuperación postanestésica:</div>
+<div class="it">Bote municipal · Bote RPBI · Carro camilla · Elemento divisorio antibacteriano · Riel portavenoclisis · Monitor ECG + presión + temperatura + oxímetro</div>
+<div class="cs" style="margin-top:4px">H.3 Central enfermeras recuperación: Apéndice D · H.4 Transfer: carro camilla tipo transfer</div>
+<div class="cs" style="margin-top:4px">H.5 Lavabo cirujanos: Bote municipal · Cepillera quirúrgica · Jabonera de pedal · Lavabo quirúrgico</div>
+<div class="cs" style="margin-top:4px">H.6 Prelavado instrumental: Bote RPBI · Mesa alta con doble fregadero central</div>
+</div>
+<div class="cd">
+<div class="ct">Apéndice J — CEyE</div>
+<div class="cs">Mobiliario:</div>
+<div class="it">Anaqueles para paquetes esterilizados · Anaqueles para preesterilización · Mueble para insumos · Mesa alta con tarja · Mesa para preparación</div>
+<div class="cs" style="margin-top:4px">Equipo: Esterilizador</div>
+<div class="cs" style="margin-top:4px">J.3 Instrumental quirúrgico para:</div>
+<div class="it">Adenoamigdalectomía · Amputación · Cesárea · Cirugía general · Cirugía ginecológica · Cirugía pediátrica · Parto · Traqueostomía · Vasectomía · Venodisección (y demás procedimientos 1 al 31)</div>
+</div>
+<div class="cd">
+<div class="ct">Apéndice K — Obstetricia (completo)</div>
+<div class="cs">K.1 Valoración: Banqueta · Camilla · Mesa ginecológica · Mesa Pasteur</div>
+<div class="cs" style="margin-top:4px">K.2 Labor — Mobiliario:</div>
+<div class="it">Banqueta · Cama camilla · Portaexpedientes · Colchón · Cubeta 12 L · Portacubeta · Riel portavenoclisis</div>
+<div class="cs" style="margin-top:4px">K.2 Equipo: Esfigmomanómetro · Estetoscopio · Estetoscopio de Pinard · Estuche diagnóstico · Lámpara dirigible</div>
+<div class="cs" style="margin-top:4px">K.3 Sala de expulsión — Mobiliario:</div>
+<div class="it">Asientos · Banqueta · Bote RPBI · Mesa recién nacido · Mesa Mayo · Mesa obstétrica · Mesa Pasteur · Riel portavenoclisis</div>
+<div class="cs" style="margin-top:4px">K.3 Equipo: Aspirador portátil · Báscula pesabebés · Equipo básico anestesia · Lámpara portátil · Lámpara dirigible · Mesa carro anestesiólogo · Recipiente cerrado desinfección · Reloj con segundero</div>
+<div class="cs" style="margin-top:4px">K.4 Recuperación postparto: Bote municipal · Bote RPBI · Carro camilla · Elemento divisorio · Riel portavenoclisis</div>
+<div class="cs" style="margin-top:4px">K.5 Central enfermeras: Apéndice G</div>
+</div>
+<div class="cd">
+<div class="ct">Apéndice L — Tocoquirúrgica · M — UCI · N — Hospitalización Adultos · P — Pediatría</div>
+<div class="cs">L — Tocoquirúrgica (estructura como quirófano + ):</div>
+<div class="it">Equipo móvil de rayos X · Monitor completo · Unidad electroquirúrgica · Área de recuperación · Lavabo quirúrgico · Prelavado con doble tarja</div>
+<div class="cs" style="margin-top:4px">M — UCI (área pacientes):</div>
+<div class="it">Bote municipal · Bote RPBI · Cama hidráulica multiposiciones con barandales · Sistema suministro O₂ con humidificación y control · Monitor ECG invasivo/no invasivo + temperatura + oximetría · Central: Apéndice G + Ventilador mecánico presión y volumen</div>
+<div class="cs" style="margin-top:4px">N — Hospitalización Adultos (área encamados):</div>
+<div class="it">Bote municipal · Bote RPBI · Banqueta · Cama adultos · Elemento divisorio · Lámpara cabecera · Mesa puente · Báscula con estadímetro · Central: Apéndice D + Estetoscopio Pinard</div>
+<div class="cs" style="margin-top:4px">P — Hospitalización Pediatría (área encamados):</div>
+<div class="it">Banqueta · Cama pediátrica · Elemento divisorio · Mesa puente · Báscula con estadímetro o pesabebés · Central: Apéndice D + Baño de artesa + Incubadora si atiende neonatos</div>
+</div>
+<div class="cd">
+<div class="ct">Apéndice Q — Urgencias (Q.1 a Q.6)</div>
+<div class="cs">Q.1 Consultorio valoración — Equipo: Báscula estadímetro o pesabebé · Esfigmomanómetro · Estetoscopio · Estetoscopio Pinard · Estuche diagnóstico · Lámpara dirigible · Negatoscopio</div>
+<div class="cs" style="margin-top:4px">Q.2 Observación: Cama/camilla barandales · divisor antibacteriano · portavenoclisis · dosificador O₂ con humidificador</div>
+<div class="cs" style="margin-top:4px">Q.3 Central enfermeras urgencias: Apéndice G + Collarines cervicales (chico, mediano, grande) · Inmovilizador de cabeza · Electrocardiógrafo 1 canal · Incubadora de traslado · Incubadora cuidados generales · Refrigerador</div>
+<div class="cs" style="margin-top:4px">Q.4 Curaciones y yesos: Mesa con tarja y trampa yesos · Mesa Pasteur · Mesa rígida · Carro curaciones · Carro ropa sucia · Cubeta 12 L amarilla · Estuche disección · Sierra para yeso o cizalla y gubia</div>
+<div class="cs" style="margin-top:4px">Q.5 Hidratación: Asiento acolchonado · Mesa Karam · Báscula pesabebé · Dosificador O₂ · Esfigmomanómetro pediátrico</div>
+<div class="cs" style="margin-top:4px">Q.6 Sala de choque: Carro camilla adulto radiotransparente · Repisa monitor · Carro rojo (Apéndice G) · Esfigmomanómetro · Estetoscopio · Estuche diagnóstico · Lámpara dirigible · Monitor ECG + presión + temperatura + oxímetro</div>
+</div>
+<div class="cd">
+<div class="ct">Apéndices R, S, T, U y AK</div>
+<div class="cs">R — Inhaloterapia: Mesa con tarja · Sillón reclinable · Espirómetro · Vaporizador, nebulizador o micronebulizador</div>
+<div class="cs" style="margin-top:4px">S — Nutriología: Asiento · Escritorio · Sillón · Sistema archivo · Báscula con estadímetro · Báscula pesabebé · Somatógrafo</div>
+<div class="cs" style="margin-top:4px">T — Rehabilitación (general): Barras paralelas · Colchón y colchoneta · Espejo postura · Mesa exploración · Mesa tratamiento</div>
+<div class="it">Hidroterapia: Baño remolino miembro superior e inferior · Electroterapia: Baño parafina · Compresas frías/químicas · Diatermia · Neuroestimulador · Rayos infrarrojos · Ultrasonido terapéutico · Mecanoterapia: Escaleras terapéuticas · Espalderas · Espejo móvil · Polea doble · Timón y escalerilla hombro</div>
+<div class="cs" style="margin-top:4px">U — Servicios Generales (Cocina): Estufa industrial · Horno · Licuadora industrial · Marmita vapor · Refrigerador · Sistema calentamiento y tratamiento de agua · Carros distribución</div>
+<div class="it">Almacén general: Anaqueles · Carretilla · Carro supermercado · Escalera tijera · Sistema refrigeración · RPBI: Báscula + contenedores punzocortantes + contenedores RPBI</div>
+<div class="cs" style="margin-top:4px">Apéndices V–AJ (por especialidad):</div>
+<div class="it">Acupuntura: 2 camas terapéuticas · Cirugía general: instrumental quirúrgico completo · Dermatología: curetas, fulgurador, extractor comedones · Ginecoobstetricia: amplificador fetal, espejos vaginales, pinzas biopsia · Oftalmología: lámpara hendidura, foróptero, tonómetro, retinoscopio · ORL: microscopio, otoscopio, rinoscopios, aspiradores · Ortopedia: sierra Stryker, plantoscopio, somatometría · Pediatría: pesabebé, infantómetro, refrigerador vacunas · Proctología: endoscopia, unidad electroquirúrgica · Psiquiatría: mobiliario clínico con resguardo expedientes · Urología: cistouretroscopio, dilatadores uretrales, sondas</div>
+<div class="cs" style="margin-top:4px">AK — Estomatología: Endodoncia (limas, fotocurado, conductometría) · Paradoncia (sonda periodontal, mango bisturí) · Ortodoncia (arcos nitinol, pinzas especializadas, soplete dental) · Implantología (equipo Rayos X, negatoscopio, sistema revelado)</div>
+</div>
+</div>
+
+<div class="ssl">Apéndices Completos por Especialidad — Norma Oficial (V a AK)</div>
+<div class="g2">
+<div class="cd">
+<div class="ct">Apéndice V — Acupuntura · Apéndice W — Cirugía General/Plástica</div>
+<div class="cs">V — Acupuntura:</div>
+<div class="it">Dos camas para terapia (0.75 x 1.8 m)</div>
+<div class="cs" style="margin-top:6px">W — Cirugía general, plástica y reconstructiva:</div>
+<div class="cs">Mobiliario: Mesa con tarja</div>
+<div class="it">Equipo e instrumental: Caja de Doayan · Dos recipientes con tapa para soluciones desinfectantes · Mango de bisturí · Pinza de disección con dientes · Pinza de disección sin dientes · Pinzas de Kelly · Pinzas mosquito rectas y curvas · Portaagujas · Riñón 250 ml · Tijera de Mayo · Tijera para retirar puntos · Torundero</div>
+<div style="margin-top:6px;font-size:11.5px;color:var(--t2)">Consultorios independientes: instrumental debe estar estéril.</div>
+</div>
+<div class="cd">
+<div class="ct">Apéndice X — Dermatología · Apéndice Z — Med. Física y Rehabilitación</div>
+<div class="cs">X — Dermatología (Tipo III):</div>
+<div class="it">Cucharillas dérmicas de Piffard o Douglas (o equivalente) · Equipo de fulguración · Extractor de comedones con lanceta · Lámpara con lupa de tres dioptrías · Pinza de depilación · Pinza para biopsia</div>
+<div class="cs" style="margin-top:6px">Z — Consultorio de Medicina Física y Rehabilitación:</div>
+<div class="it" style="background:var(--bll);border-radius:6px;padding:6px 8px"><b>Z.1.1 Cinta métrica · Z.1.2 Goniómetro · Z.1.3 Martillo de reflejos · Z.1.4 Plantoscopio</b></div>
+</div>
+<div class="cd">
+<div class="ct">Apéndice Y — Gineco-Obstetricia</div>
+<div class="cs">Mobiliario: Mesa de exploración con pierneras · Mesa de trabajo para preparar laminillas</div>
+<div class="cs" style="margin-top:4px">Equipo e instrumental:</div>
+<div class="it">Amplificador de latido fetal y contracciones (o equivalente) · Aparato para cauterizar o fulgurador · Cubeta acero inoxidable 12 L (bolsa amarilla) · Espejos vaginales (tres de cada tamaño) · Histerómetro · Pinza de Pozzi · Pinza para biopsia de cérvix uterino · Pinza para biopsia de endometrio · Pinza uterina · Pinzas para sujetar cérvix uterino · Portacubeta rodable · Recipiente hermético para desinfectantes · Riñón 250 ml · Sistema de esterilización calor seco o húmedo (consultorios independientes) · Tijera de Metzenbaum · Torundero</div>
+</div>
+<div class="cd">
+<div class="ct">Apéndice AA — Neumología · Apéndice AF — Pediatría</div>
+<div class="cs">AA — Neumología:</div>
+<div class="it">Espirómetro (o sustituto tecnológico) · Sistemas instrumentales de tratamiento: cepillo bronquial, pinza de biopsia bronquial (o equivalente)</div>
+<div class="cs" style="margin-top:6px">AF — Pediatría:</div>
+<div class="it">Báscula pesabebés · Esfigmomanómetro con brazalete para infantes y escolares · Infantómetro (puede ser parte de la mesa de exploración) · Refrigerador de 4.5 pies cúbicos (cuando cuente con servicio de vacunación)</div>
+</div>
+<div class="cd">
+<div class="ct">Apéndice AB — Neurología y Neurocirugía</div>
+<div class="cs">Equipo e instrumental:</div>
+<div class="it">Carta para medir agudeza visual · Compás de Weber · Contenedor de olores fuertes · Dinamómetro de mano · Equipo para cirugía menor · Martillo de percusión con aditamentos para exploración de sensibilidad cutánea · Tubos de ensayo con agua fría y caliente</div>
+</div>
+<div class="cd">
+<div class="ct">Apéndice AC — Oftalmología (completo)</div>
+<div class="cs">Mobiliario: Mesa para instrumentos oftalmológicos · Sillón para paciente (en sustitución de mesa de exploración)</div>
+<div class="cs" style="margin-top:4px">Equipo e instrumental:</div>
+<div class="it">Aguja para cuerpos extraños · Agujas para lavado de vías lagrimales · Armazón de pruebas · Blefarostato · Caja de lentes para pruebas · Caja de Brad Parker con pinza de traslado · Campímetro (o equivalente) · Dilatador de punto lagrimal · Exoftalmómetro · Foróptero · Gubia para cuerpos extraños · Juego de cartillas a distancia (o equivalente) · Juego de espejos para eskinoscopio (planos y cóncavos) · Juego de sondas exploradoras para vías lagrimales · Keratómetro o eskiascopio · Lámpara de hendidura · Lensómetro · Lupa anaesférica de 20 dioptrías · Mango de bisturí (o equivalente) · Oclusor · Oftalmoscopio · Perímetro · Pinza conjuntiva recta · Pinza curva de iris sin dientes · Pinza para fijación · Pinzas para pestañas · Pinza para chalazión · Prisma para medir forias · Recipiente hermético para desinfectantes · Retinoscopio · Separadores de desmarres · Tijera para retirar puntos · Tijera de iris · Tonómetro</div>
+</div>
+<div class="cd">
+<div class="ct">Apéndice AD — Otorrinolaringología (completo)</div>
+<div class="cs">Mobiliario: Sillón de exploración ORL (movimiento circular, variable en altura e inclinación)</div>
+<div class="cs" style="margin-top:4px">Equipo e instrumental:</div>
+<div class="it">Adaptador fenestrado para aspiradores de oído (Guilford-Wright) · Aplicador de Lambury · Aplicador metálico triangular o estriado tipo Lathbury o Brown · Asa Billeau · Cánula Vanalyea punta roma calibre 15 ga (1.8 mm) · Cucharilla o asa para cerumen · Cuchillo angulado para paracentesis o miringotomía · Esterilizador · Jeringa metálica para lavado de oído · Juego de aspiradores de oído (16G, 18G, 20G) · Juego de espejos laríngeos (núm. 2, 4, 6, 8) · Juego de tres diapasones 256, 512 y 1024 tipo Hartman · Lámpara de alcohol · Lámpara frontal o espejo frontal (con lámpara de haz dirigible) · Mango universal para espejo laríngeo · Mechero · Microscopio de pedestal o de pared con iluminación halógena doble lámpara, ajuste de dioptrías, oculares gran angular 12.5x, objetivo 200 mm · Otoscopio con lente de aumento 2x y juego de conos óticos · Pera Politzer · Pinza de Hartman copa 0.6 mm 13.5 cm · Pinza para biopsia · Rinoscopio adulto · Rinoscopio infantil · Riñón metálico · Transiluminador · Unidad de ORL con motor para aspiración y aspersión equipada con nebulizador y frasco para lavado de oídos</div>
+</div>
+<div class="cd">
+<div class="ct">Apéndice AE — Ortopedia y Traumatología</div>
+<div class="cs">Mobiliario: Mesa de trabajo con doble tarja y trampa de yeso</div>
+<div class="cs" style="margin-top:4px">Equipo e instrumental:</div>
+<div class="it">Martillo percusor grande para reflejos · Pinza de disección con dientes · Pinza de disección sin dientes · Pinza de Rochester · Pinza para yeso · Plantoscopio · Sierra de Stryker · Sistema de somatometría · Tijera de botón · Tijera de caimán · Tijera de presión · Tijera para retirar puntos</div>
+</div>
+<div class="cd">
+<div class="ct">Apéndice AG — Proctología · Apéndice AH — Psiquiatría</div>
+<div class="cs">AG — Proctología (Tipo II):</div>
+<div class="cs">Mobiliario: Mesa especial de exploración proctológica</div>
+<div class="it">Equipo e instrumental: Caja de Doayan · Caja para desinfección de instrumentos · Equipo de curaciones · Equipo de endoscopia · Torundero · Unidad electroquirúrgica</div>
+<div class="cs" style="margin-top:6px">AH — Psiquiatría:</div>
+<div class="it">Asiento para el médico · Asientos para el paciente y acompañante · Bote basura municipal · Dispensador de toallas desechables · Dispensador de jabón germicida · Diván o sillón · Escritorio · Lavabo · Mueble para guarda de equipo e insumos · Sistema para guarda de expedientes clínicos (consultorios independientes)</div>
+</div>
+<div class="cd">
+<div class="ct">Apéndice AJ — Urología (completo)</div>
+<div class="cs">Mobiliario: Carro de curaciones</div>
+<div class="cs" style="margin-top:4px">Equipo e instrumental:</div>
+<div class="it">Caja de instrumentos con tapa · Cistouretroscopio mínimo con dos camisas 20 y 22 Fr. con aditamentos de fuente de poder y cables · Densímetro para orina (o equivalente) · Juego de candelillas · Juego de dilatadores uretrales · Juego de muletillas · Mango de bisturí · Pinza de disección con dientes · Pinza de disección sin dientes · Pinza de Kelly · Pinza Forester recta · Portagujas · Recipiente con tapa para soluciones esterilizadoras · Riñón · Sondas de tres vías · Sondas uretrales con globo · Tijera de Mayo · Tijera para retirar puntos · Torundero</div>
+</div>
+<div class="cd">
+<div class="ct">Apéndice AK — Estomatología por Subespecialidad (completo)</div>
+<div class="cs">AK.1 Endodoncia: Atacadores · Espaciador para conductos D11 · Explorador endodóntico DG-16 · Lámpara de fotocurado · Limas (varios tipos y medidas) · Pinzas de corte distal · Recortador de Gutapercha · Regla de anillo metálica para conductometría</div>
+<div class="cs" style="margin-top:4px">AK.2 Paradoncia: Sonda periodontal Goldman Fox · Mango de bisturí · Excavador E2</div>
+<div class="cs" style="margin-top:4px">AK.3 Ortodoncia: Arcos nitinol · Empujador de bandas metálicas · Estrella posicionadora de bandas · Lápiz ligador · Lima para bandas · Luks MA 57 · Luks para sellar 1,2,3 · Pinza "how" curva y recta · Pinza de la rosa · Pinza para abombar · Pinza para hacer banda D e I · Pinza pico de pájaro corta y larga · Pinza tres picos · Pinzas de corte alambre ligero y pesado · Pinzas de mosco · Pucher · Soplete dental para soldar</div>
+<div class="cs" style="margin-top:4px">AK.4 Odontopediatría: Abrebocas · Pinza para abombar coronas</div>
+<div class="cs" style="margin-top:4px">AK.5 Cirugía maxilofacial: Lápiz ligador · Porta agujas · Mango para bisturí · Retractor gingival</div>
+<div class="cs" style="margin-top:4px">AK.6 Ortopedia maxilofacial: Arcos nitinol · Lápiz ligador · Pinza para hacer banda D e I</div>
+<div class="cs" style="margin-top:4px">AK.7 Oclusión: Dontrix (medidor de fuerzas) · Mordedor</div>
+<div class="cs" style="margin-top:4px">AK.8 Implantología dental: Equipo de Rayos X · Negatoscopio adecuado al consultorio · Sistema de revelado</div>
+</div>
+<div class="cd">
+<div class="ct">Apéndice T — Mecanoterapia (detalle completo)</div>
+<div class="it">T.4.1.1 Barras paralelas · T.4.1.2 Colchón terapéutico · T.4.1.3 Escaleras terapéuticas · T.4.1.4 Espalderas · <b>T.4.1.5 Espejo móvil para valorar postura</b> · T.4.1.6 Mesa de tratamiento · T.4.1.7 Polea doble · T.4.1.8 Timón y escalerilla para hombro</div>
+<div style="margin-top:6px;font-size:11.5px;color:var(--t2)">Nota: El espejo móvil para valorar postura (T.4.1.5) es parte de la Unidad de Rehabilitación, no del Consultorio de Medicina Física y Rehabilitación (Apéndice Z). Son áreas distintas.</div>
+</div>
+<div class="cd">
+<div class="ct">Apéndice J.3 — CEyE Instrumental Completo (31 procedimientos)</div>
+<div class="it">J.3.1 Adeno-amigdalectomía · J.3.2 Amputación · J.3.3 Aseo general básico · J.3.4 Aseo vulvar · J.3.5 Asepsia · J.3.6 Bloqueo peridural · J.3.7 Cesárea · J.3.8 Circuncisión · J.3.9 Cirugía gastrointestinal · J.3.10 Cirugía general básica · J.3.11 Cirugía ginecológica abdominal · J.3.12 Cirugía ginecológica vaginal · J.3.13 Cirugía menor y debridación · J.3.14 Cirugía ocular menor · J.3.15 Cirugía pediátrica · J.3.16 Colecistectomía · J.3.17 Ginecología y planificación familiar · J.3.18 Curación para cirugía · J.3.19 Curación para hospitalización · J.3.20 Epidídimo y vasectomía · J.3.21 Hemorroidectomía · J.3.22 Instrumental básico odontológico · J.3.23 Instrumental obstétrico · J.3.24 Intubación endotraqueal · J.3.25 Legrado uterino · J.3.26 Parto · J.3.27 Safenectomía · J.3.28 Salpingoclasia · J.3.29 Traqueostomía · J.3.30 Vasectomía sin bisturí · J.3.31 Venodisección</div>
+</div>
+<div class="cd">
+<div class="ct">Apéndices AL y AM — Central de Gases (Identificación de Colores)</div>
+<div class="rw"><div class="dot dg"></div><div class="it"><b>Oxígeno:</b> capuchón y hombro color verde (Pantone 575C). Válvula CGA 540. Cruz roja de mín. 5 cm indica grado medicinal. Cilindros hasta 220 kg/cm². Termoestacionario pintado de blanco con word OXIGENO</div></div>
+<div class="rw"><div class="dot db"></div><div class="it"><b>Óxido nitroso:</b> capuchón y hombro color azul (Pantone 2758C). Válvula CGA 326. Cruz roja de mín. 5 cm. Cilindros hasta 100 kg/cm²</div></div>
+<div class="rw"><div class="dot da"></div><div class="it"><b>Manifold:</b> bancada en uso + bancada de respaldo. Cada cabezal: manómetro + válvula check + regulador de presión + válvula de paso. Sistema de control en salida: manómetro + presostato con alarma visual y sonora + regulador de presión + válvula de alivio + válvula de seccionamiento</div></div>
+<div class="rw"><div class="dot da"></div><div class="it"><b>Señalización obligatoria:</b> acceso restringido, prohibido fumar, prohibido aceites o grasas combustibles, prohibido retirar cilindros para otros servicios, uso obligatorio de equipo de protección</div></div>
+</div>
+</div>
+</div>
+
+
+<!-- ===== NOM-025 ===== -->
+<div id="n025" class="sec">
+<div class="sl">NOM-025-SSA3-2013 · Para la Organización y Funcionamiento de las Unidades de Cuidados Intensivos</div>
+<div class="cd">
+<div class="ct">Definiciones Importantes</div>
+<div class="g2">
+<div>
+<div class="rw"><div class="dot db"></div><div class="it"><b>Área tributaria:</b> espacio alrededor del equipo que permite trabajo del personal y circulación</div></div>
+<div class="rw"><div class="dot db"></div><div class="it"><b>Cubículo UCI:</b> espacio delimitado con cama/incubadora/cuna y equipo de monitoreo</div></div>
+<div class="rw"><div class="dot db"></div><div class="it"><b>Cuidados intensivos:</b> atención médica multidisciplinaria para pacientes en estado crítico</div></div>
+<div class="rw"><div class="dot db"></div><div class="it"><b>Estado agudo crítico:</b> alteraciones fisiológicas que ponen en peligro inmediato la vida</div></div>
+</div>
+<div>
+<div class="rw"><div class="dot da"></div><div class="it"><b>Medicina crítica:</b> especialidad médica dedicada al manejo de pacientes críticos</div></div>
+<div class="rw"><div class="dot da"></div><div class="it"><b>Cuidado progresivo:</b> organización del hospital según gravedad para brindar atención adecuada</div></div>
+<div class="rw"><div class="dot da"></div><div class="it"><b>Vigencia:</b> 60 días después de publicación en DOF</div></div>
+</div>
+</div>
+</div>
+<div class="cd">
+<div class="ct">Infraestructura Física — Requisitos Generales</div>
+<div class="g2">
+<div>
+<div class="rw"><div class="dot db"></div><div class="it">Acceso cercano a cirugía, urgencias, hospitalización y tococirugía</div></div>
+<div class="rw"><div class="dot db"></div><div class="it">Control de entrada para visitantes. Filtro sanitario obligatorio</div></div>
+<div class="rw"><div class="dot db"></div><div class="it"><b>Filtro:</b> lavabo + jabón germicida + gel alcohol + toallas desechables</div></div>
+<div class="rw"><div class="dot db"></div><div class="it">Al menos <b>1 cubículo para infectocontagiosos</b></div></div>
+<div class="rw"><div class="dot db"></div><div class="it">Central de enfermería central con comunicación bidireccional y sistema de alarmas</div></div>
+</div>
+<div>
+<div class="rw"><div class="dot da"></div><div class="it">16 contactos eléctricos grado médico por cubículo · 2 tomas O₂ · 1 toma aire comprimido · 2 tomas aspiración</div></div>
+<div class="rw"><div class="dot da"></div><div class="it"><b>Temperatura:</b> 24 a 28°C · <b>Humedad:</b> 30 a 60%</div></div>
+<div class="rw"><div class="dot da"></div><div class="it">Energía eléctrica ininterrumpida. Sistema de ventilación</div></div>
+<div class="rw"><div class="dot da"></div><div class="it">Paredes, pisos y techos lavables y resistentes</div></div>
+</div>
+</div>
+</div>
+<div class="cd">
+<div class="ct">Áreas Adicionales de la UCI</div>
+<div class="rw"><div class="dot db"></div><div class="it">Área administrativa · Área de lavado de instrumental · Área de preparación de medicamentos</div></div>
+<div class="rw"><div class="dot db"></div><div class="it">Sanitarios del personal · Almacén de equipos · Cuarto séptico · Sala de espera con baños</div></div>
+</div>
+<div class="cd">
+<div class="ct">Funciones del Médico Responsable UCI y Documentos Obligatorios</div>
+<div class="g2">
+<div>
+<div class="rw"><div class="dot db"></div><div class="it">Conocer funcionamiento del equipo médico</div></div>
+<div class="rw"><div class="dot db"></div><div class="it">Aplicar protocolos y guías clínicas. Evaluar gravedad, establecer tratamiento y pronóstico</div></div>
+<div class="rw"><div class="dot db"></div><div class="it">Capacitar al personal, supervisar calidad y seguridad</div></div>
+<div class="rw"><div class="dot db"></div><div class="it">Garantizar servicios diagnósticos 24 horas. Promover investigación</div></div>
+<div class="rw"><div class="dot dg"></div><div class="it">Informar a familiares, explicar plan terapéutico, obtener consentimiento informado</div></div>
+</div>
+<div>
+<div class="rw"><div class="dot da"></div><div class="it">Bitácora de mantenimiento de equipos</div></div>
+<div class="rw"><div class="dot da"></div><div class="it">Código de bioética</div></div>
+<div class="rw"><div class="dot da"></div><div class="it">Guías diagnóstico terapéuticas</div></div>
+<div class="rw"><div class="dot da"></div><div class="it">Manuales de bioseguridad y de equipos</div></div>
+<div class="rw"><div class="dot da"></div><div class="it">Manual de organización y manual de procedimientos</div></div>
+</div>
+</div>
+</div>
+<div class="cd cb">
+<div class="ct">Criterios de Ingreso — Modelo por Prioridades <span class="bx bb">Examen</span></div>
+<div class="g4">
+<div class="tl"><div class="tn">PRIORIDAD I</div><div class="tt">Crítico inestable</div><div class="td">Requiere tratamiento intensivo inmediato</div></div>
+<div class="tl"><div class="tn">PRIORIDAD II</div><div class="tt">Grave con monitoreo</div><div class="td">Necesita monitoreo intensivo</div></div>
+<div class="tl"><div class="tn">PRIORIDAD III</div><div class="tt">Pocas probabilidades</div><div class="td">Paciente crítico con baja recuperación. Tratamiento puede ser limitado</div></div>
+<div class="tl"><div class="tn">PRIORIDAD IV</div><div class="tt">No apropiado</div><div class="td">La admisión no es apropiada</div></div>
+</div>
+<div style="margin-top:7px;font-size:12px;color:var(--bl)">También ingresan: falla de sistemas fisiológicos, muerte cerebral con posibilidad de donación, pacientes en cuidados paliativos</div>
+</div>
+<div class="cd">
+<div class="ct">Criterios de Egreso UCI</div>
+<div class="g4">
+<div class="tl"><div class="tn">PROGRAMADO</div><div class="td">Paciente estabilizado. Traslado a otro servicio</div></div>
+<div class="tl"><div class="tn">NO PROGRAMADO</div><div class="td">Liberar espacio para paciente más grave</div></div>
+<div class="tl"><div class="tn">NO PREVISTO</div><div class="td">Solicitud del médico, paciente o familia</div></div>
+<div class="tl"><div class="tn">POR DEFUNCIÓN</div><div class="td">Procedimiento administrativo institucional</div></div>
+</div>
+</div>
+<div class="ssl">UCIA, UCIP y UCIN — Tipos de UCI</div>
+<div class="g2">
+<div class="cd">
+<div class="ct">UCIA — Adultos</div>
+<div class="rw"><div class="dot db"></div><div class="it">Especialista en medicina crítica, o especialistas en medicina interna, cardiología, neumología o anestesiología con capacitación en medicina crítica</div></div>
+<div class="rw"><div class="dot db"></div><div class="it">Enfermería: especialidad en UCI o licenciatura en enfermería. Personal técnico capacitado</div></div>
+<div class="rw"><div class="dot da"></div><div class="it">Equipamiento según <b>Apéndice A</b>: cama hidráulica multiposiciones con báscula integrada preferente, grúa para pesar paciente, bombas de infusión, carro rojo, ventilador mecánico de presión y volumen, monitor (ECG invasivo/no invasivo + temperatura + oximetría), electrocardiógrafo 12 derivaciones, monitor de transporte</div></div>
+</div>
+<div class="cd">
+<div class="ct">UCIP — Pediátrica</div>
+<div class="rw"><div class="dot db"></div><div class="it">Especialista en medicina crítica pediátrica o pediatras con capacitación</div></div>
+<div class="rw"><div class="dot db"></div><div class="it">Capacitación obligatoria en <b>reanimación pediátrica avanzada</b></div></div>
+<div class="rw"><div class="dot da"></div><div class="it">Equipamiento según <b>Apéndice B</b>: cuna de calor radiante, carro rojo pediátrico (hojas curvas 1,2,3,4 y rectas 0,1,2,3,4), paletas de desfibrilación pediátrica y adulto, pinzas de Maguill, ventilador de presión/volumen/alta frecuencia, oxigenoterapia con mezclador 21-100%</div></div>
+</div>
+</div>
+<div class="cd cr">
+<div class="ct">UCIN — Neonatal <span class="bx br">Muchos datos específicos — examen</span></div>
+<div class="g2">
+<div>
+<div class="rw"><div class="dot db"></div><div class="it">Neonatólogo. Enfermería con especialidad neonatal</div></div>
+<div class="rw"><div class="dot db"></div><div class="it">Curso de <b>reanimación neonatal</b> obligatorio</div></div>
+<div class="rw"><div class="dot db"></div><div class="it">Barrera física entre áreas. Espacio entre incubadoras: mín. <b>2 m</b></div></div>
+<div class="rw"><div class="dot db"></div><div class="it">Área libre para paso: mín. <b>2.4 m</b></div></div>
+<div class="rw"><div class="dot db"></div><div class="it">Área para madres: mín. <b>6 m²</b> con privacidad para extracción de leche</div></div>
+<div class="rw"><div class="dot db"></div><div class="it">Distancia ventana-cuna: mín. <b>0.6 m</b>. Material antirreflejante</div></div>
+<div class="rw"><div class="dot dr"></div><div class="it"><b>Ruido:</b> máx. 45 dB continuo · máx. 65 dB transitorio</div></div>
+<div class="rw"><div class="dot da"></div><div class="it">Control de intensidad de luz por módulo. Evitar luz directa en ojos del neonato</div></div>
+</div>
+<div>
+<div class="rw"><div class="dot dg"></div><div class="it"><b>Ingreso UCIN</b> — neonatos &lt;30 días con: ventilación mecánica, prematuro &lt;1500 g, malformaciones compatibles con vida, urgencias quirúrgicas, tumores, errores metabólicos, intoxicaciones</div></div>
+<div class="rw"><div class="dot dg"></div><div class="it"><b>Egreso UCIN:</b> estable sin ventilación, traslado a cuidados intermedios, defunción</div></div>
+<div class="rw"><div class="dot dr"></div><div class="it"><b>Exclusión UCIN:</b> malformaciones incompatibles con la vida</div></div>
+<div class="rw"><div class="dot da"></div><div class="it"><b>Apéndice C:</b> báscula 1 g a 10 kg, bolsa reanimación 250-500 ml, bombas microinfusión desde 0.1 ml/h, carro rojo neonatal (desfibrilador 2-200 J, hojas rectas 00,0,1,2, mango con fibra óptica), ventilador neonatal con alta frecuencia oscilatoria · <b>mezclador de gases 21 a 100% de oxígeno</b></div></div>
+<div class="rw"><div class="dot da"></div><div class="it"><b>Instrumental UCIN:</b> equipo de aspiración de secreciones · equipo para <b>punción torácica</b> · equipo para acceso vascular central y periférico · recipiente para desinfección de instrumentos</div></div>
+<div class="rw"><div class="dot da"></div><div class="it"><b>Incubadora de traslado:</b> cámara 360°, regulador 23-38°C, soporte 2 tanques O₂, ventilador neonatal de transporte con mezclador 21-100%, batería mínimo <b>5 horas</b></div></div>
+</div>
+</div>
+</div>
+</div>
+
+<!-- ===== NOM-027 ===== -->
+<div id="n027" class="sec">
+<div class="sl">NOM-027-SSA3-2013 · Regulación de los Servicios de Salud. Que Establece los Criterios de Funcionamiento y Atención en los Servicios de Urgencias de los Establecimientos para la Atención Médica</div>
+<div class="g2">
+<div class="cd">
+<div class="ct">Objetivo y Definición de Urgencia</div>
+<div class="rw"><div class="dot db"></div><div class="it">Reglas mínimas para infraestructura, equipamiento y organización del servicio de urgencias</div></div>
+<div class="rw"><div class="dot dr"></div><div class="it"><b>Urgencia:</b> problema médico o quirúrgico agudo que pone en riesgo: la vida, un órgano o una función del cuerpo. Requiere atención inmediata</div></div>
+</div>
+<div class="cd">
+<div class="ct">Generalidades del Servicio</div>
+<div class="rw"><div class="dot db"></div><div class="it">Disponible <b>24 horas/día, 365 días/año</b></div></div>
+<div class="rw"><div class="dot db"></div><div class="it">Personal mínimo permanente: <b>1 médico + 1 enfermero/a</b></div></div>
+<div class="rw"><div class="dot da"></div><div class="it">Tiempo máximo en urgencias: <b>12 horas</b> por razones médicas</div></div>
+<div class="rw"><div class="dot da"></div><div class="it">El médico debe: establecer diagnóstico presuntivo, iniciar tratamiento, definir pronóstico inicial y decidir hospitalización o traslado</div></div>
+<div class="rw"><div class="dot db"></div><div class="it">Directorio actualizado de hospitales para referencia</div></div>
+</div>
+</div>
+<div class="cd cb">
+<div class="ct">Documentos Obligatorios del Servicio</div>
+<div class="g2">
+<div>
+<div class="rw"><div class="dot db"></div><div class="it"><b>Manual de organización:</b> estructura y responsabilidades del servicio</div></div>
+<div class="rw"><div class="dot db"></div><div class="it"><b>Manual de procedimientos:</b> actividades médicas y administrativas</div></div>
+<div class="rw"><div class="dot db"></div><div class="it"><b>Manual de bioseguridad:</b> RPBI, Hepatitis B, Hepatitis C, VIH</div></div>
+</div>
+<div>
+<div class="rw"><div class="dot da"></div><div class="it"><b>Manual de mecánica corporal:</b> movilización de pacientes sin daños</div></div>
+<div class="rw"><div class="dot da"></div><div class="it"><b>Bitácoras de mantenimiento:</b> predictivo, preventivo y correctivo del equipo</div></div>
+<div class="rw"><div class="dot da"></div><div class="it"><b>Guías de práctica clínica:</b> urgencias más comunes</div></div>
+</div>
+</div>
+</div>
+<div class="cd">
+<div class="ct">Atención Médica del Paciente</div>
+<div class="rw"><div class="dot db"></div><div class="it">Clasificar al paciente según gravedad con protocolos al llegar</div></div>
+<div class="rw"><div class="dot da"></div><div class="it">Notas de evolución: cada turno, <b>cada 8 horas mínimo</b>, cuando haya cambios clínicos</div></div>
+<div class="rw"><div class="dot da"></div><div class="it">Consentimiento informado antes de procedimientos</div></div>
+<div class="rw"><div class="dot da"></div><div class="it">Interconsultas cuando se requiere cirugía u otro especialista</div></div>
+<div class="rw"><div class="dot da"></div><div class="it">Continuidad de atención entre cambios de turno</div></div>
+<div class="rw"><div class="dot da"></div><div class="it">Informar al familiar sobre estado, tratamiento y evolución</div></div>
+<div class="rw"><div class="dot da"></div><div class="it">Nota de referencia o traslado si necesita mayor capacidad</div></div>
+</div>
+<div class="cd">
+<div class="ct">Áreas Mínimas Obligatorias (Sec. 7)</div>
+<div class="g2">
+<div>
+<div class="rw"><div class="dot db"></div><div class="it">Estación de camillas y sillas de ruedas (cerca del acceso ambulancias)</div></div>
+<div class="rw"><div class="dot db"></div><div class="it">Módulo de recepción y control</div></div>
+<div class="rw"><div class="dot db"></div><div class="it">Consultorios/cubículos de valoración (entrevista + exploración física)</div></div>
+<div class="rw"><div class="dot db"></div><div class="it">Área de descontaminación (sustancias químicas o biológicas)</div></div>
+<div class="rw"><div class="dot db"></div><div class="it">Área de hidratación pediátrica</div></div>
+</div>
+<div>
+<div class="rw"><div class="dot da"></div><div class="it">Área de observación (vigilar mientras se estabiliza)</div></div>
+<div class="rw"><div class="dot da"></div><div class="it">Central de enfermeras</div></div>
+<div class="rw"><div class="dot da"></div><div class="it">Sala de curaciones (suturas, procedimientos menores)</div></div>
+<div class="rw"><div class="dot da"></div><div class="it">Sala de choque (estado crítico)</div></div>
+<div class="rw"><div class="dot da"></div><div class="it">Sala de espera con sanitario público. Sanitarios para personal</div></div>
+</div>
+</div>
+</div>
+<div class="cd">
+<div class="ct">Servicios de Apoyo 24/7 y Personal</div>
+<div class="g2">
+<div>
+<div class="rw"><div class="dot dg"></div><div class="it"><b>Laboratorio clínico</b> 24 h/365 d</div></div>
+<div class="rw"><div class="dot dg"></div><div class="it"><b>Radiología</b> 24 h/365 d</div></div>
+<div class="rw"><div class="dot dg"></div><div class="it"><b>Banco de sangre</b> o servicio de transfusión</div></div>
+</div>
+<div>
+<div class="rw"><div class="dot da"></div><div class="it"><b>Especialistas:</b> cédula + certificación vigente si son quirúrgicos</div></div>
+<div class="rw"><div class="dot da"></div><div class="it"><b>Médicos generales:</b> cédula + cursos de urgencias</div></div>
+<div class="rw"><div class="dot da"></div><div class="it"><b>Residentes:</b> solo bajo supervisión. Excepción: riesgo inmediato para la vida</div></div>
+</div>
+</div>
+</div>
+<div class="ssl">Apéndice B — Equipamiento por Área</div>
+<div class="g2">
+<div class="cd">
+<div class="ct">B.1 Consultorio/Cubículo Valoración</div>
+<div class="cs">Mobiliario: asiento paciente, asiento giratorio, banqueta, botes RPBI y común, dispensadores jabón/toallas, divisor antibacteriano, escritorio, lavabo, mesa exploración universal, recipiente punzocortantes</div>
+<div class="rw"><div class="dot db"></div><div class="it">Báscula con estadímetro o pesabebé · Esfigmomanómetro · Estetoscopio · Estetoscopio Pinard · Estuche diagnóstico completo · Lámpara haz dirigible · Negatoscopio</div></div>
+</div>
+<div class="cd">
+<div class="ct">B.2 Área de Observación</div>
+<div class="rw"><div class="dot db"></div><div class="it">Cama/camilla con barandales · divisor antibacteriano · portavenoclisis rodable · recipiente punzocortantes</div></div>
+<div class="rw"><div class="dot db"></div><div class="it">Dosificador de oxígeno con humidificador empotrado · termómetro</div></div>
+</div>
+<div class="cd">
+<div class="ct">B.3 Sala de Choque</div>
+<div class="rw"><div class="dot db"></div><div class="it">Camilla adulto con barandales · divisor antibacteriano · mesa Pasteur · repisa monitor · riel portavenoclisis</div></div>
+<div class="rw"><div class="dot db"></div><div class="it">Carro rojo de paro cardiaco · esfigmomanómetro · estetoscopio · estuche diagnóstico · equipo sutura/cirugía menor · lámpara dirigible</div></div>
+<div class="rw"><div class="dot dr"></div><div class="it"><b>Monitor:</b> ECG + presión arterial no invasiva + temperatura + oxímetro</div></div>
+</div>
+<div class="cd">
+<div class="ct">B.5 Curaciones y Yesos</div>
+<div class="rw"><div class="dot db"></div><div class="it">Mesa alta con tarja y trampa para yeso · mesa Pasteur · mesa rígida · carro curaciones · carro ropa sucia</div></div>
+<div class="rw"><div class="dot db"></div><div class="it">Equipo sutura/cirugía menor · lámpara dirigible · negatoscopio · <b>sierra para yeso o cizalla y gubia</b></div></div>
+</div>
+<div class="cd">
+<div class="ct">B.6 Central de Enfermeras</div>
+<div class="rw"><div class="dot db"></div><div class="it">Mesa mayo con charola · mesa Pasteur · carro de curación · mostrador/escritorio</div></div>
+<div class="rw"><div class="dot dr"></div><div class="it"><b>Carro rojo:</b> bolsa reanimación + reservorio, desfibrilador con monitor, focos laringoscopio, guía cobre, hojas curvas y rectas, mango laringoscopio, marcapasos externo transitorio, mascarillas O₂, tabla compresiones, tanque O₂ tamaño E</div></div>
+<div class="rw"><div class="dot da"></div><div class="it">Collarines cervicales semirrígidos · inmovilizador de cabeza · electrocardiógrafo 12 derivaciones · incubadora de traslado si aplica · incubadora cuidados generales si aplica</div></div>
+</div>
+<div class="cd">
+<div class="ct">B.4 Hidratación · Otros</div>
+<div class="rw"><div class="dot db"></div><div class="it"><b>Hidratación:</b> sillón acolchonado, mesa Karam con colchoneta, báscula pesabebé, dosificador O₂, esfigmomanómetro pediátrico</div></div>
+<div class="rw"><div class="dot db"></div><div class="it"><b>Baño de artesa</b> si hay pacientes pediátricos en central de enfermeras</div></div>
+</div>
+</div>
+</div>
+
+
+<!-- ===== NOM-241 ===== -->
+<div id="n241" class="sec">
+<div class="sl">NOM-241-SSA1-2021 · Buenas Prácticas de Fabricación de Dispositivos Médicos</div>
+<div class="cd">
+<div class="ct">Objetivo</div>
+<div class="it">Establece requisitos mínimos para diseño, desarrollo, fabricación, almacenamiento y distribución de dispositivos médicos según el nivel de riesgo. Busca asegurar calidad, seguridad y funcionalidad para el paciente.</div>
+</div>
+<div class="cd">
+<div class="ct">Clasificación de Dispositivos Médicos por Clase de Riesgo</div>
+<div class="g3">
+<div class="tl" style="border:1px solid var(--bor)"><div class="tn">CLASE I</div><div class="tt">Bajo riesgo</div><div class="td">Conocidos, seguridad comprobada. Generalmente NO se introducen en el organismo. Ej: instrumentos externos simples</div></div>
+<div class="tl" style="border:1px solid var(--bor)"><div class="tn">CLASE II</div><div class="tt">Riesgo moderado</div><div class="td">Variaciones en material. Se introducen en el organismo. Permanecen <b>menos de 30 días</b>. Ej: catéteres temporales</div></div>
+<div class="tl" style="border:1px solid var(--bor)"><div class="tn">CLASE III</div><div class="tt">Alto riesgo</div><div class="td">Nuevos o recientes. Se introducen en el organismo. Permanecen <b>más de 30 días</b>. Ej: implantes permanentes</div></div>
+</div>
+</div>
+<div class="cd">
+<div class="ct">Tipos de Dispositivos según LGS (Art. 262)</div>
+<div class="g3">
+<div class="tl"><div class="tn">FRACC. I</div><div class="tt">Equipo médico</div><div class="td">Aparatos, instrumentos o accesorios para diagnóstico, tratamiento, cirugía, rehabilitación o investigación biomédica</div></div>
+<div class="tl"><div class="tn">FRACC. II</div><div class="tt">Prótesis / Órtesis / Ayudas funcionales</div><div class="td">Sustituyen o ayudan a una función del cuerpo. Ej: prótesis de pierna, órtesis para columna</div></div>
+<div class="tl"><div class="tn">FRACC. III</div><div class="tt">Agentes de diagnóstico</div><div class="td">Antígenos, anticuerpos, reactivos, medios de cultivo, medios de contraste</div></div>
+<div class="tl"><div class="tn">FRACC. IV</div><div class="tt">Insumos odontológicos</div><div class="td">Resinas, cementos dentales</div></div>
+<div class="tl"><div class="tn">FRACC. V</div><div class="tt">Mat. quirúrgicos / curación</div><div class="td">Gasas, suturas, apósitos para cirugía o tratamiento de heridas</div></div>
+<div class="tl"><div class="tn">FRACC. VI</div><div class="tt">Productos higiénicos</div><div class="td">Aplicados en piel o cavidades con función preventiva o farmacológica</div></div>
+</div>
+</div>
+<div class="cd">
+<div class="ct">Términos y Definiciones Más Importantes</div>
+<div class="g2">
+<div>
+<div class="rw"><div class="dot db"></div><div class="it"><b>Acabado sanitario:</b> terminación especial en superficies de áreas limpias para evitar acumulación de partículas</div></div>
+<div class="rw"><div class="dot db"></div><div class="it"><b>Acción correctiva:</b> elimina causa de problema ya ocurrido</div></div>
+<div class="rw"><div class="dot db"></div><div class="it"><b>Acción preventiva:</b> elimina causa de problema potencial antes de que ocurra</div></div>
+<div class="rw"><div class="dot db"></div><div class="it"><b>Acondicionamiento:</b> transforma producto a granel en terminado. Empaque primario (contacto directo) vs secundario (externo)</div></div>
+<div class="rw"><div class="dot db"></div><div class="it"><b>Acuerdo técnico:</b> documento entre empresas donde se definen responsabilidades, calidad y cumplimiento de buenas prácticas</div></div>
+<div class="rw"><div class="dot db"></div><div class="it"><b>Aguas residuales:</b> agua contaminada generada durante fabricación</div></div>
+<div class="rw"><div class="dot db"></div><div class="it"><b>Biocarga:</b> cantidad de microorganismos en materiales, personal o instalaciones</div></div>
+<div class="rw"><div class="dot db"></div><div class="it"><b>Calibración:</b> comparación de instrumento con patrón para verificar precisión</div></div>
+<div class="rw"><div class="dot db"></div><div class="it"><b>Cuarentena:</b> estado temporal de materiales retenidos hasta aprobación</div></div>
+<div class="rw"><div class="dot db"></div><div class="it"><b>Estabilidad acelerada:</b> condiciones extremas para acelerar degradación</div></div>
+<div class="rw"><div class="dot db"></div><div class="it"><b>Estabilidad en tiempo real:</b> condiciones normales durante periodos largos</div></div>
+</div>
+<div>
+<div class="rw"><div class="dot da"></div><div class="it"><b>Expediente maestro:</b> documento autorizado con instrucciones para fabricar y controlar un producto</div></div>
+<div class="rw"><div class="dot da"></div><div class="it"><b>Lote:</b> cantidad de producto fabricada bajo las mismas condiciones</div></div>
+<div class="rw"><div class="dot da"></div><div class="it"><b>PNO:</b> Procedimiento Normalizado de Operación — instrucciones detalladas para una operación</div></div>
+<div class="rw"><div class="dot da"></div><div class="it"><b>Reproceso:</b> repetición de etapas del proceso validado para corregir fallas</div></div>
+<div class="rw"><div class="dot da"></div><div class="it"><b>Retrabajo:</b> corrección fuera del proceso validado</div></div>
+<div class="rw"><div class="dot da"></div><div class="it"><b>Sanitización:</b> reducción de microorganismos mediante agentes físicos o químicos</div></div>
+<div class="rw"><div class="dot da"></div><div class="it"><b>Software como dispositivo médico:</b> programa informático usado con finalidad médica, independiente del hardware</div></div>
+<div class="rw"><div class="dot da"></div><div class="it"><b>Trazabilidad:</b> capacidad de rastrear historial del producto mediante registros</div></div>
+<div class="rw"><div class="dot da"></div><div class="it"><b>Validación:</b> evidencia documentada de que un proceso produce resultados consistentes</div></div>
+<div class="rw"><div class="dot da"></div><div class="it"><b>Condiciones dinámicas:</b> instalación funcionando con personal trabajando</div></div>
+<div class="rw"><div class="dot da"></div><div class="it"><b>Condiciones estáticas:</b> instalación operando sin personal</div></div>
+</div>
+</div>
+</div>
+<div class="cd">
+<div class="ct">Abreviaturas Importantes</div>
+<div class="g4">
+<div class="tl"><div class="tn">BPF</div><div class="td">Buenas Prácticas de Fabricación</div></div>
+<div class="tl"><div class="tn">BPD</div><div class="td">Buenas Prácticas de Documentación</div></div>
+<div class="tl"><div class="tn">BPAD</div><div class="td">Buenas Prácticas de Almacenamiento y Distribución</div></div>
+<div class="tl"><div class="tn">BPL</div><div class="td">Buenas Prácticas de Laboratorio</div></div>
+<div class="tl"><div class="tn">PMV</div><div class="td">Plan Maestro de Validación</div></div>
+<div class="tl"><div class="tn">PNO</div><div class="td">Procedimiento Normalizado de Operación</div></div>
+<div class="tl"><div class="tn">CAPA</div><div class="td">Acciones Correctivas y Preventivas</div></div>
+<div class="tl"><div class="tn">HEPA</div><div class="td">Filtro de alta eficiencia</div></div>
+<div class="tl"><div class="tn">HVAC</div><div class="td">Sistema de ventilación y aire acondicionado</div></div>
+<div class="tl"><div class="tn">HR</div><div class="td">Humedad relativa</div></div>
+<div class="tl"><div class="tn">PEPS</div><div class="td">Primeras entradas, primeras salidas</div></div>
+<div class="tl"><div class="tn">PCPS</div><div class="td">Primeras caducidades, primeras salidas</div></div>
+</div>
+</div>
+<div class="ssl">Sistema de Gestión de Calidad (SGC)</div>
+<div class="cd">
+<div class="ct">13 Elementos Mínimos del SGC</div>
+<div class="g2">
+<div>
+<div class="rw"><div class="dot db"></div><div class="it">Manual de calidad · Sistema de auditorías · Gestión de quejas</div></div>
+<div class="rw"><div class="dot db"></div><div class="it">Manejo de producto no conforme · Manejo de desviaciones y sistema CAPA</div></div>
+<div class="rw"><div class="dot db"></div><div class="it">Retiro de producto del mercado · Control de cambios · PMV</div></div>
+</div>
+<div>
+<div class="rw"><div class="dot da"></div><div class="it">Monitoreo del producto · Transferencia de tecnología · Gestión de riesgos</div></div>
+<div class="rw"><div class="dot da"></div><div class="it">Control de documentos · Manejo de devoluciones</div></div>
+<div class="rw"><div class="dot da"></div><div class="it">La dirección debe revisar el sistema <b>al menos una vez al año</b></div></div>
+</div>
+</div>
+</div>
+<div class="ssl">Calificación y Validación (Sec. 11) — En orden obligatorio</div>
+<div class="cd cb">
+<div class="ct">Las 4 Etapas de Calificación <span class="bx bb">CD → CI → CO → CE</span></div>
+<div class="g4">
+<div class="tl"><div class="tn">CD</div><div class="tt">Diseño</div><div class="td">Verifica que el diseño cumpla los requisitos del usuario y regulatorios</div></div>
+<div class="tl"><div class="tn">CI</div><div class="tt">Instalación</div><div class="td">Confirma que el equipo se instaló correctamente según diseño y fabricante</div></div>
+<div class="tl"><div class="tn">CO</div><div class="tt">Operación</div><div class="td">Verifica que el equipo funciona dentro de rangos establecidos</div></div>
+<div class="tl"><div class="tn">CE</div><div class="tt">Desempeño</div><div class="td">Demuestra funcionamiento correcto durante uso rutinario</div></div>
+</div>
+<div style="margin-top:7px;font-size:12px;color:var(--bl)">Cada etapa debe completarse antes de iniciar la siguiente. Instrumentos deben estar calibrados con trazabilidad internacional.</div>
+</div>
+<div class="cd">
+<div class="ct">PMV — Plan Maestro de Validación</div>
+<div class="g2">
+<div>
+<div class="rw"><div class="dot db"></div><div class="it">Política de validación · Estructura organizacional · Responsabilidades · Comité de validación</div></div>
+<div class="rw"><div class="dot db"></div><div class="it">Lista de equipos, sistemas y procesos a validar</div></div>
+<div class="rw"><div class="dot db"></div><div class="it">Formatos de protocolos y reportes · Capacitación del personal</div></div>
+</div>
+<div>
+<div class="rw"><div class="dot da"></div><div class="it">Control de cambios · Métodos analíticos · Sistemas computacionales · Sistemas críticos</div></div>
+<div class="rw"><div class="dot da"></div><div class="it">Equipos de producción · Procesos de limpieza · Procesos de producción</div></div>
+<div class="rw"><div class="dot da"></div><div class="it">Mantenimiento del estado validado · Programa de actividades actualizado</div></div>
+</div>
+</div>
+</div>
+<div class="cd">
+<div class="ct">Validación de Procesos</div>
+<div class="rw"><div class="dot db"></div><div class="it">Mínimo <b>3 lotes consecutivos</b> comerciales para calificación del proceso</div></div>
+<div class="rw"><div class="dot db"></div><div class="it">Debe completarse antes de vender o distribuir el producto</div></div>
+<div class="rw"><div class="dot db"></div><div class="it">Los lotes pueden venderse si cumplen BPF + criterios de aceptación + conclusiones satisfactorias</div></div>
+<div class="rw"><div class="dot da"></div><div class="it"><b>Liberación concurrente</b> solo en: baja demanda, productos con vida corta, emergencias sanitarias (requiere aprobación del responsable sanitario)</div></div>
+<div class="rw"><div class="dot da"></div><div class="it"><b>Validación de limpieza:</b> 3 limpiezas consecutivas satisfactorias. Programa de sanitización con agente esporicida. Criterio de peor caso cuando varios productos usan el mismo equipo</div></div>
+<div class="rw"><div class="dot da"></div><div class="it"><b>Calificación HVAC:</b> temperatura, humedad relativa, volumen de aire, presión diferencial, cambios de aire, conteo de partículas, flujo de aire, velocidad de aire, integridad de filtros HEPA</div></div>
+</div>
+<div class="ssl">Documentación (Sec. 7), Personal (Sec. 9) e Instalaciones (Sec. 10)</div>
+<div class="g2">
+<div class="cd">
+<div class="ct">Documentación</div>
+<div class="rw"><div class="dot db"></div><div class="it">Documentos: firmados, fechados, aprobados. Registros a mano: claros, legibles, indelebles</div></div>
+<div class="rw"><div class="dot db"></div><div class="it">Actividades se registran en el momento en que ocurren</div></div>
+<div class="rw"><div class="dot db"></div><div class="it">Correcciones: deben permitir leer el texto original, tener firma, fecha y explicación</div></div>
+<div class="rw"><div class="dot da"></div><div class="it"><b>Resguardo:</b> mínimo 1 año post-caducidad o 5 años post-liberación (lo que sea mayor). Documentos críticos: mientras el registro sanitario sea vigente</div></div>
+<div class="rw"><div class="dot da"></div><div class="it"><b>Orden Maestra de Producción:</b> nombre, código, tamaño de lote, materias primas, cantidades, rendimiento teórico, área de trabajo, equipos, parámetros del proceso</div></div>
+<div class="rw"><div class="dot da"></div><div class="it"><b>Expediente de fabricación de lote:</b> orden de producción, lote, materias primas, fechas, operadores, controles en proceso, resultados, desviaciones. Aprobado por responsable sanitario</div></div>
+</div>
+<div class="cd">
+<div class="ct">Personal y Responsable Sanitario</div>
+<div class="rw"><div class="dot db"></div><div class="it">Fabricación y calidad deben ser <b>independientes</b></div></div>
+<div class="rw"><div class="dot db"></div><div class="it">El responsable sanitario ocupa el <b>nivel más alto del área de calidad</b> y reporta al nivel más alto del establecimiento</div></div>
+<div class="rw"><div class="dot db"></div><div class="it">Requisitos: licenciatura en área farmacéutica, química, médica, biomédica o afín + título + cédula + experiencia</div></div>
+<div class="rw"><div class="dot da"></div><div class="it">Programa anual de capacitación en BPF/BPAD, operaciones del puesto, higiene y seguridad. Evaluado al menos una vez al año</div></div>
+<div class="rw"><div class="dot dr"></div><div class="it"><b>Restricciones:</b> no joyas, no cosméticos, no alimentos/bebidas en áreas de trabajo. Personal con enfermedad o lesión abierta debe retirarse. Personal externo no puede emitir dictamen final</div></div>
+</div>
+</div>
+<div class="ssl">Diseño y Desarrollo (Sec. 8)</div>
+<div class="cd">
+<div class="ct">Control del Diseño</div>
+<div class="g2">
+<div>
+<div class="rw"><div class="dot db"></div><div class="it"><b>Entradas del diseño:</b> desempeño, funcionalidad, seguridad, requisitos regulatorios, gestión de riesgos, diseños anteriores. Deben ser: completos, claros, verificables, no contradictorios</div></div>
+<div class="rw"><div class="dot db"></div><div class="it"><b>Productos del diseño:</b> deben cumplir entradas, incluir info para compra/producción/servicio y criterios de aceptación</div></div>
+<div class="rw"><div class="dot db"></div><div class="it"><b>Verificación del diseño:</b> confirma que resultados cumplen con las entradas. Incluye métodos, criterios de aceptación y tamaño de muestra</div></div>
+</div>
+<div>
+<div class="rw"><div class="dot da"></div><div class="it"><b>Validación del diseño:</b> confirma que el producto cumple su uso previsto. Pruebas en productos representativos. Antes de liberar al mercado</div></div>
+<div class="rw"><div class="dot da"></div><div class="it"><b>Transferencia del diseño:</b> resultados del diseño se transfieren a fabricación</div></div>
+<div class="rw"><div class="dot da"></div><div class="it"><b>Control de cambios:</b> todo cambio debe identificarse, revisarse, verificarse, validarse y aprobarse. Se evalúa impacto en componentes, productos, fabricación y gestión de riesgos</div></div>
+<div class="rw"><div class="dot da"></div><div class="it">Debe existir <b>expediente de diseño</b> por cada dispositivo con todos los registros y sus cambios</div></div>
+</div>
+</div>
+</div>
+<div class="ssl">Radiofármacos, Remanufactura y BPAD</div>
+<div class="g2">
+<div class="cd">
+<div class="ct">Radiofármacos</div>
+<div class="rw"><div class="dot db"></div><div class="it">Se producen en volúmenes pequeños con vida media corta. A veces se distribuyen antes de terminar todas las pruebas</div></div>
+<div class="rw"><div class="dot db"></div><div class="it">Personal capacitado en protección radiológica y BPF</div></div>
+<div class="rw"><div class="dot db"></div><div class="it">Instalaciones dedicadas. Operaciones asépticas en <b>área grado A</b>. Sistemas cerrados en grado C. Control de presión negativa para contener partículas radiactivas</div></div>
+<div class="rw"><div class="dot da"></div><div class="it">Criterios de aceptación del radiofármaco: identidad del <b>radionúclido</b>, concentración radiactiva, pureza, actividad específica.<br>Documentos mínimo <b>3 años</b>. Muestras formulación a granel: 6 meses post-caducidad. Materias primas: 2 años post-liberación</div></div>
+<div class="rw"><div class="dot da"></div><div class="it">Si producto no cumple especificaciones: rechazar. Si se reprocesa: procedimientos establecidos. Si se devuelve: tratar como residuo radiactivo</div></div>
+</div>
+<div class="cd">
+<div class="ct">BPAD — Buenas Prácticas de Almacenamiento y Distribución</div>
+<div class="rw"><div class="dot db"></div><div class="it">Aplica a almacenes que guardan y distribuyen dispositivos médicos</div></div>
+<div class="rw"><div class="dot db"></div><div class="it">SGC del distribuidor incluye los mismos 13 elementos mínimos</div></div>
+<div class="rw"><div class="dot db"></div><div class="it">Control de inventario: PEPS o PCPS. Materiales no en el piso</div></div>
+<div class="rw"><div class="dot da"></div><div class="it">Mapeo de temperatura y humedad para identificar zonas críticas. Equipos de refrigeración con alarma por cambios</div></div>
+<div class="rw"><div class="dot da"></div><div class="it">Productos robados recuperados: <b>NO pueden volver a venderse</b></div></div>
+<div class="rw"><div class="dot da"></div><div class="it">Responsable sanitario: mantiene SGC, coordina retiro de productos, atiende quejas, aprueba proveedores, supervisa auditorías</div></div>
+</div>
+</div>
+
+<div class="ssl">Laboratorio de Control de Calidad (Sec. 13), Sección 12 — Sistemas de Fabricación y BPAD Completo</div>
+<div class="g2">
+<div class="cd">
+<div class="ct">Sección 12 — Sistemas de Fabricación</div>
+<div class="rw"><div class="dot db"></div><div class="it"><b>Control de insumos:</b> recepción, identificación, muestreo, almacenamiento y uso. Proveedores calificados, certificado de análisis por insumo, trazabilidad por lote, estatus: cuarentena/aprobado/rechazado</div></div>
+<div class="rw"><div class="dot db"></div><div class="it"><b>Inventario:</b> PEPS o PCPS. Materiales no en el piso</div></div>
+<div class="rw"><div class="dot db"></div><div class="it"><b>Recepción:</b> verificar integridad del contenedor, nombre, cantidad y lote. Etiqueta debe incluir: nombre, lote, cantidad, estatus y fecha de caducidad</div></div>
+<div class="rw"><div class="dot db"></div><div class="it"><b>Muestreo:</b> insumos en cuarentena hasta aprobación, criterios estadísticos, contenedores muestreados marcados</div></div>
+<div class="rw"><div class="dot db"></div><div class="it"><b>Surtido:</b> trazabilidad por lote, pesaje con procedimientos escritos, verificación por segunda persona. Si se cambia de contenedor: misma identificación</div></div>
+<div class="rw"><div class="dot da"></div><div class="it"><b>Material impreso:</b> almacenado separado para evitar mezclas</div></div>
+<div class="rw"><div class="dot da"></div><div class="it"><b>Control de fabricación:</b> personal calificado, supervisión técnica, acceso restringido, prevenir contaminación cruzada</div></div>
+<div class="rw"><div class="dot da"></div><div class="it"><b>Limpieza de áreas:</b> PNO que describa frecuencia, preparación de agentes y rotación de sanitizantes</div></div>
+</div>
+<div class="cd">
+<div class="ct">Laboratorio de Control de Calidad (Sec. 13)</div>
+<div class="rw"><div class="dot db"></div><div class="it">Independiente del área de producción. Dirigido por personal calificado</div></div>
+<div class="rw"><div class="dot db"></div><div class="it">Programa de calibración de instrumentos · Procedimientos de muestreo y pruebas · Certificados analíticos · Registros de monitoreo ambiental</div></div>
+<div class="rw"><div class="dot db"></div><div class="it"><b>Muestras de laboratorio:</b> identificadas con nombre, lote, fecha de muestreo y condiciones de almacenamiento</div></div>
+<div class="rw"><div class="dot da"></div><div class="it"><b>Retención — Producto terminado:</b> 1 año después de caducidad</div></div>
+<div class="rw"><div class="dot da"></div><div class="it"><b>Retención — Materias primas:</b> 1 año después de caducidad del último lote donde se usaron</div></div>
+<div class="rw"><div class="dot dr"></div><div class="it"><b>NO se conservan muestras de:</b> solventes, gases ni agua</div></div>
+<div class="rw"><div class="dot da"></div><div class="it"><b>Registros de pruebas deben incluir:</b> nombre, presentación, lote, fabricante/proveedor, métodos analíticos, resultados y cálculos, fecha de análisis, nombre del analista y del revisor</div></div>
+<div class="rw"><div class="dot da"></div><div class="it"><b>Reactivos y materiales:</b> etiquetas con fecha de caducidad, condiciones de almacenamiento, concentración e iniciales del preparador. Soluciones según FEUM o métodos validados</div></div>
+<div class="rw"><div class="dot da"></div><div class="it"><b>Animales en laboratorio:</b> proveedores calificados, cuarentena, registros de uso</div></div>
+<div class="rw"><div class="dot dr"></div><div class="it"><b>Resultados fuera de especificación:</b> NO repetir análisis sin investigar primero. NO promediar resultados fuera de especificación. Investigación: verificar errores analíticos, incluir áreas de fabricación, documentar conclusiones. Aprueba el responsable sanitario</div></div>
+<div class="rw"><div class="dot db"></div><div class="it"><b>Muestreo:</b> procedimiento con método, equipos, cantidad, tipo de envase, condiciones y precauciones</div></div>
+<div class="rw"><div class="dot db"></div><div class="it"><b>Reducción de pruebas analíticas:</b> se puede solicitar si se demuestra estabilidad. Requiere: reporte anual 3 años, registro sanitario vigente, certificado BPF, evaluación proveedores, análisis de riesgo, estudio estadístico mínimo 20 lotes</div></div>
+<div class="rw"><div class="dot db"></div><div class="it"><b>Transferencia de métodos analíticos:</b> solo métodos previamente validados. Tipos: de desarrollo a CC, de planta extranjera a filial, del fabricante a maquilador. Se verifica cumplimiento con dossier técnico</div></div>
+</div>
+<div class="cd">
+<div class="ct">Reparación y Compatibilidad (Sec. 13 cont.)</div>
+<div class="rw"><div class="dot db"></div><div class="it"><b>Remanufactura/rehabilitación:</b> en áreas específicas, procedimientos de recepción, registros de revisión, trazabilidad. Piezas del mismo tipo autorizado. Solo el fabricante o establecimiento aprobado por él</div></div>
+<div class="rw"><div class="dot db"></div><div class="it"><b>Reparación:</b> el titular del registro o distribuidores autorizados. En áreas separadas del área de distribución, con procedimientos y registros</div></div>
+<div class="rw"><div class="dot da"></div><div class="it"><b>Compatibilidad de giros:</b> para compartir instalaciones o equipos se necesita autorización de la Secretaría de Salud. Se evalúa caso por caso con análisis de riesgo</div></div>
+</div>
+<div class="cd">
+<div class="ct">Validación de Sistemas Computacionales y Firmas Electrónicas</div>
+<div class="rw"><div class="dot db"></div><div class="it">Aplica a sistemas que afectan calidad del producto o integridad de datos</div></div>
+<div class="rw"><div class="dot db"></div><div class="it">Requisitos: inventario de sistemas, control de accesos, protección de datos, copias de seguridad, control de usuarios, <b>audit trail</b> (auditoría de cambios), validación durante todo el ciclo de vida</div></div>
+<div class="rw"><div class="dot da"></div><div class="it"><b>Firmas electrónicas:</b> únicas, intransferibles, equivalentes a firma manuscrita, vinculadas al registro electrónico</div></div>
+<div class="rw"><div class="dot da"></div><div class="it"><b>Mantenimiento del estado validado:</b> monitoreo continuo, programas de mantenimiento y calibración. Si hay cambio significativo: revalidación obligatoria</div></div>
+</div>
+<div class="cd">
+<div class="ct">BPAD Sec. 19.8 — Operaciones Completas</div>
+<div class="rw"><div class="dot db"></div><div class="it"><b>19.8.1 Adquisición:</b> comprar solo a fabricantes o almacenes autorizados. Productos importados con documentación legal de importación</div></div>
+<div class="rw"><div class="dot db"></div><div class="it"><b>19.8.2 Recepción:</b> verificar producto correcto, proveedor aprobado, sin daños visibles. Revisar nombre, cantidad, número de lote/serie y datos del proveedor. Priorizar productos con manejo especial</div></div>
+<div class="rw"><div class="dot da"></div><div class="it">Antes de distribuir: revisar expediente y liberar el producto</div></div>
+<div class="rw"><div class="dot dr"></div><div class="it">Si se sospecha falsificación: separar el lote y reportar a Secretaría de Salud</div></div>
+</div>
+<div class="cd">
+<div class="ct">BPAD Sec. 19.2.6 a 19.2.10 — Quejas, Devoluciones, Retiro y Auditorías</div>
+<div class="rw"><div class="dot db"></div><div class="it"><b>Quejas:</b> procedimiento con responsable, registro obligatorio de todas, investigación, evaluación de impacto, acciones correctivas, tiempo y forma de respuesta. Clasificadas en: por calidad del dispositivo o por distribución. Quejas de calidad se informan al fabricante y titular del registro. Algunas a autoridad sanitaria. Registro: nombre, presentación, lote/serie, fecha recepción, cantidad, motivo, datos de quien reporta, resultado e investigación</div></div>
+<div class="rw"><div class="dot db"></div><div class="it"><b>Devoluciones:</b> en cuarentena → evaluación por calidad → liberación o destrucción. Registro: nombre, lote, caducidad, fecha devolución, cantidad, motivo, datos de quien devuelve, condiciones del producto, ruta de distribución y transporte. NO se puede revender si: envase dañado, etiqueta alterada, o se compromete seguridad/calidad. Productos robados recuperados: nunca se revenden</div></div>
+<div class="rw"><div class="dot da"></div><div class="it"><b>Retiro del mercado:</b> conforme al capítulo 16 de la norma</div></div>
+<div class="rw"><div class="dot da"></div><div class="it"><b>Auditorías:</b> internas (personal independiente, con registro y acciones correctivas) y a proveedores (periódicas, basadas en análisis de riesgos)</div></div>
+<div class="rw"><div class="dot da"></div><div class="it"><b>Revisión del SGC:</b> al menos una vez al año. Evalúa: cumplimiento de objetivos, indicadores, quejas, devoluciones, retiro, desviaciones, CAPA, auditorías, gestión de riesgos. Resultados documentados y comunicados al personal</div></div>
+</div>
+<div class="cd">
+<div class="ct">BPAD Sec. 19.5 — Instalaciones y Equipos Completo</div>
+<div class="rw"><div class="dot db"></div><div class="it">Áreas para recepción, almacenamiento y embarque. Evitar entrada de insectos, roedores y animales. Programa de control de plagas. Agua potable, instalación eléctrica segura, sanitarios separados</div></div>
+<div class="rw"><div class="dot dr"></div><div class="it">En almacenamiento: prohibido comer, beber y fumar. Acceso restringido solo a personal autorizado</div></div>
+<div class="rw"><div class="dot da"></div><div class="it">Productos identificados, organizados y separados por condición. Caducados/rechazados/falsificados: identificados y separados físicamente</div></div>
+<div class="rw"><div class="dot da"></div><div class="it">Monitoreo de temperatura y humedad relativa. Instrumentos calibrados y registrados. <b>Mapeo de temperatura y humedad</b> para identificar zonas críticas</div></div>
+<div class="rw"><div class="dot da"></div><div class="it">Equipos de refrigeración: mantenimiento programado + energía alterna + sistema de alarma por cambios de temperatura + registros de mantenimiento y reparación</div></div>
+<div class="rw"><div class="dot db"></div><div class="it"><b>Documentación legal (19.7):</b> aviso de funcionamiento, aviso de responsable sanitario, plano del almacén, lista de equipos, registros de inspecciones sanitarias, facturas con: fecha, nombre, cantidad, presentación, lote, datos proveedor y cliente</div></div>
+</div>
+</div>
+</div>
+
+<!-- ===== NOM-031 ===== -->
+<div id="n031" class="sec">
+<div class="sl">NOM-031-NUCL-2011 · Requisitos para el Entrenamiento del Personal Ocupacionalmente Expuesto a Radiaciones Ionizantes</div>
+<div class="g2">
+<div class="cd">
+<div class="ct">Autoridad y Escolaridad</div>
+<div class="rw"><div class="dot db"></div><div class="it"><b>CNSNS:</b> Comisión Nacional de Seguridad Nuclear y Salvaguardias — autoridad reguladora</div></div>
+<div class="rw"><div class="dot db"></div><div class="it">Escolaridad mínima del POE: nivel <b>secundaria</b></div></div>
+<div class="rw"><div class="dot db"></div><div class="it">Todos los cursos deben tener aprobación de la Comisión y cumplir contenidos de los apéndices</div></div>
+</div>
+<div class="cd">
+<div class="ct">Tipos de Personal</div>
+<div class="rw"><div class="dot db"></div><div class="it"><b>ESR:</b> Encargado de Seguridad Radiológica (y auxiliar)</div></div>
+<div class="rw"><div class="dot db"></div><div class="it"><b>POE:</b> Personal Ocupacionalmente Expuesto</div></div>
+<div class="rw"><div class="dot da"></div><div class="it"><b>Entrenamiento inicial:</b> formación para trabajar con fuentes de radiación, cumplir procedimientos y proteger personas</div></div>
+<div class="rw"><div class="dot da"></div><div class="it"><b>Entrenamiento periódico:</b> capacitación continua para mantener aptitudes y actualizarse</div></div>
+</div>
+</div>
+<div class="cd cb">
+<div class="ct">Entrenamiento Inicial — Duración Mínima por Tipo <span class="bx bb">Memoriza las horas</span></div>
+<div class="g3">
+<div class="tl" style="border:1px solid var(--bl)">
+<div class="tn">ESR CLASE A Y B — Apéndice A</div>
+<div class="tt">144 horas totales</div>
+<div class="td"><b>104 h teoría + 40 h práctica</b><br>Instalaciones tipo: I-A, I-B, II-A, II-B<br>Puede diseñar instalaciones, supervisar operación segura, analizar riesgos</div>
+</div>
+<div class="tl" style="border:1px solid var(--bor)">
+<div class="tn">ESR CLASE C — Apéndice B</div>
+<div class="tt">80 horas totales</div>
+<div class="td"><b>58 h teoría + 22 h práctica</b><br>Instalaciones tipo: I-C, II-C</div>
+</div>
+<div class="tl" style="border:1px solid var(--bor)">
+<div class="tn">POE — Apéndice C</div>
+<div class="tt">40 horas totales</div>
+<div class="td"><b>24 h teoría + 16 h práctica</b><br>Impartido por el ESR de la instalación</div>
+</div>
+</div>
+</div>
+<div class="cd ca">
+<div class="ct">Entrenamiento Periódico — Frecuencias <span class="bx ba">Cada cuánto se repite</span></div>
+<div class="g2">
+<div class="tl">
+<div class="tn">ESR Y AUXILIARES — Apéndice D</div>
+<div class="tt">Cada 5 años — 40 horas mínimo</div>
+<div class="td">Actualización de conceptos y normativa · Análisis de accidentes radiológicos · Experiencia operativa · Actualización tecnológica · Simulacros de accidentes · Prácticas de laboratorio</div>
+</div>
+<div class="tl">
+<div class="tn">POE — Apéndice E</div>
+<div class="tt">Cada año</div>
+<div class="td">Repaso de conceptos básicos · Actualización normativa · Simulacros de accidentes · Revisión del manual de seguridad radiológica · Revisión del plan de emergencia · Discusión de incidentes en la instalación. Lo imparte el ESR.</div>
+</div>
+</div>
+</div>
+<div class="cd">
+<div class="ct">Conocimientos y Habilidades que debe Demostrar el POE</div>
+<div class="g2">
+<div>
+<div class="rw"><div class="dot db"></div><div class="it">Actividad radiactiva y radiación ionizante</div></div>
+<div class="rw"><div class="dot db"></div><div class="it">Interacción radiación-materia</div></div>
+<div class="rw"><div class="dot db"></div><div class="it">Detección de radiación y dosimetría</div></div>
+<div class="rw"><div class="dot db"></div><div class="it">Efectos biológicos de la radiación</div></div>
+<div class="rw"><div class="dot db"></div><div class="it">Diferencia entre exposición y contaminación</div></div>
+<div class="rw"><div class="dot db"></div><div class="it">Rutas de ingreso de material radiactivo al cuerpo</div></div>
+<div class="rw"><div class="dot db"></div><div class="it">Dosis absorbida y equivalente. Sistema de limitación de dosis</div></div>
+<div class="rw"><div class="dot db"></div><div class="it">Concepto <b>ALARA</b> y límites de dosis. Normativa aplicable</div></div>
+</div>
+<div>
+<div class="rw"><div class="dot da"></div><div class="it">Uso de detectores de radiación y dosímetros</div></div>
+<div class="rw"><div class="dot da"></div><div class="it">Conducta en áreas controladas</div></div>
+<div class="rw"><div class="dot da"></div><div class="it">Monitoreo radiológico personal y ambiental</div></div>
+<div class="rw"><div class="dot da"></div><div class="it">Detectar situaciones anormales y responder a accidentes</div></div>
+<div class="rw"><div class="dot da"></div><div class="it">Notificar incidentes y reportar</div></div>
+<div class="rw"><div class="dot da"></div><div class="it">Reducir generación de residuos radiactivos</div></div>
+<div class="rw"><div class="dot da"></div><div class="it">Detectar contaminación. Monitorear descargas y emisiones</div></div>
+<div class="rw"><div class="dot da"></div><div class="it">Aplicar principio tiempo-distancia-blindaje</div></div>
+</div>
+</div>
+</div>
+<div class="cd">
+<div class="ct">Contenidos del Apéndice A — Curso Avanzado ESR A/B (144 h)</div>
+<div class="g2">
+<div>
+<div class="cs">Teoría (104 h) incluye:</div>
+<div class="rw"><div class="dot db"></div><div class="it">Física nuclear · Radiación ionizante · Radiactividad · Interacción radiación-materia</div></div>
+<div class="rw"><div class="dot db"></div><div class="it">Fuentes radiactivas · Detección y medición · Espectrometría · Estadística de conteo</div></div>
+<div class="rw"><div class="dot db"></div><div class="it">Efectos biológicos · Dosimetría · Protección radiológica · Sistema ALARA</div></div>
+<div class="rw"><div class="dot db"></div><div class="it">Protección ocupacional y al público · Gestión de desechos radiactivos</div></div>
+<div class="rw"><div class="dot db"></div><div class="it">Normativa nacional e internacional · Transporte · Diseño de instalaciones · Emergencias</div></div>
+</div>
+<div>
+<div class="cs">Práctica (40 h) incluye:</div>
+<div class="rw"><div class="dot da"></div><div class="it">Uso de detectores · Calibración de equipos · Espectrometría gamma</div></div>
+<div class="rw"><div class="dot da"></div><div class="it">Cálculo de blindajes · Dosimetría personal · Descontaminación</div></div>
+<div class="rw"><div class="dot da"></div><div class="it">Monitoreo de radiación · Pruebas de fuga de fuentes selladas</div></div>
+<div class="rw"><div class="dot da"></div><div class="it">Preparación de bultos para transporte · Gestión de desechos radiactivos</div></div>
+<div class="rw"><div class="dot da"></div><div class="it">Diseño de instalaciones · Simulacros de accidentes</div></div>
+</div>
+</div>
+</div>
+<div class="cd">
+<div class="ct">Evaluación de Conformidad</div>
+<div class="rw"><div class="dot db"></div><div class="it">La realiza: Secretaría de Energía y CNSNS</div></div>
+<div class="rw"><div class="dot db"></div><div class="it">Pueden participar organismos acreditados</div></div>
+<div class="rw"><div class="dot da"></div><div class="it">Proceso incluye revisión de: materiales didácticos, equipos de práctica, simuladores, observación de clases teóricas y prácticas, verificación de exámenes y evaluación de actividades prácticas</div></div>
+</div>
+</div>
+
+
+<!-- ===== FLASH CARDS ===== -->
+<div id="flash" class="sec">
+<div class="sl">Flash Cards — Repaso completo (55 preguntas)</div>
+<div class="fp"><div class="fb2" id="fcb" style="width:0%"></div></div>
+<div id="fc-w" onclick="flip()">
+  <div id="fc-h">Toca para ver la respuesta</div>
+  <div id="fc-q"></div>
+  <div id="fc-a"></div>
+</div>
+<div id="fc-nav">
+  <button class="fb" onclick="prev()">← Anterior</button>
+  <span id="fc-cnt"></span>
+  <button class="fb" onclick="next()">Siguiente →</button>
+</div>
+</div>
+
+</main>
+<script>
+function show(id,btn){
+  document.querySelectorAll('.sec').forEach(s=>s.classList.remove('vis'));
+  document.getElementById(id).classList.add('vis');
+  document.querySelectorAll('.t').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');
+  window.scrollTo(0,0);
+}
+const cards=[
+  {q:"¿Qué es el Glosario de CENETEC y por qué se creó?",a:"Proyecto para estandarizar términos, evitar confusiones conceptuales y unificar lenguaje entre técnicos y tomadores de decisiones. Surgió por la poca claridad terminológica en Ingeniería Biomédica."},
+  {q:"¿Cuáles son los 5 procesos del ciclo de vida del equipo médico según CENETEC?",a:"5.3.1 Planeación → 5.3.2 Incorporación → 5.3.3 Instalación → 5.3.4 Operación → 5.3.5 Baja. No deben existir aislados."},
+  {q:"¿Cuál es el equilibrio obligatorio en la Gestión de Equipo Médico?",a:"Seguridad + Eficacia + Costo-efectividad. Si uno falla, la gestión falla."},
+  {q:"¿Qué es el Análisis Costo-Utilidad y qué indicador usa?",a:"Evalúa calidad Y cantidad de vida. Usa QALY (Quality-Adjusted Life Years)."},
+  {q:"¿Cuáles son los 5 tipos de RPBI según NOM-087?",a:"4.1 Sangre · 4.2 Cultivos y cepas · 4.3 Patológicos · 4.4 No anatómicos · 4.5 Punzocortantes"},
+  {q:"Tiempos máximos de almacenamiento RPBI por nivel (NOM-087)",a:"Nivel I: 30 días · Nivel II: 15 días · Nivel III: 7 días\nRegla: más grande el establecimiento → menos días."},
+  {q:"¿A qué temperatura se almacenan los residuos patológicos? (NOM-087)",a:"Máximo 4°C en áreas de patología o refrigeradores designados. También aplica en centros de acopio."},
+  {q:"¿Qué son los residuos No Anatómicos (4.4)? Menciona ejemplos.",a:"Materiales contaminados pero NO partes del cuerpo: envases con sangre líquida, gasas empapadas con sangre/líquido sinovial/pericárdico/pleural/cefalorraquídeo/peritoneal, material de pacientes con TB, material de fiebres hemorrágicas, material absorbente de jaulas con agentes enteropatógenos."},
+  {q:"Especificaciones de la Tabla 3 — resistencia de bolsas RPBI",a:"Tensión: SL 140 kg/cm² · ST 120 kg/cm²\nElongación: SL 150% · ST 400%\nRasgado: SL 90 g · ST 150 g\nSL = Longitudinal (arriba-abajo) · ST = Transversal (izquierda-derecha)"},
+  {q:"¿Cuáles son los requisitos del recipiente para punzocortantes? (NOM-087)",a:"Rígido, polipropileno rojo, resistencia mínima 12.5 N (aguja calibre 21x32 mm), separador de agujas, tapa cierre permanente, visible nivel de llenado, llenar máx. 80%. Leyenda: RESIDUOS PELIGROSOS PUNZOCORTANTES BIOLÓGICO-INFECCIOSOS."},
+  {q:"¿Cuál es el principio ALARA y en qué norma aplica?",a:"As Low As Reasonably Achievable — Tan bajo como razonablemente sea posible. Aplica en NOM-229 para instalaciones de rayos X. Mantener dosis mínima sin afectar calidad de imagen."},
+  {q:"¿Qué incluye el Programa de Garantía de Calidad de rayos X?",a:"Pruebas de aceptación, control de calidad periódico, mantenimiento preventivo, evaluación anual, registro de resultados. Manual disponible para todo el POE. Si >50 estudios diarios: comité de garantía de calidad. Revisión mínima anual."},
+  {q:"¿Qué NO incluye la NOM-229?",a:"No incluye odontología convencional ni densitometría ósea."},
+  {q:"Límites de dosis para el POE (NOM-229)",a:"Estocásticos: 50 mSv/año · Deterministas: 500 mSv · Cristalino: 150 mSv\nMandil: mín 0.5 mm Pb · Collarín tiroideo: 0.5 mm Pb · Lentes: 0.2 mm Pb\nExpediente POE: conservar 30 años."},
+  {q:"¿Cuáles son los requisitos técnicos específicos de mamografía? (NOM-229)",a:"Equipo exclusivo, PROHIBIDO adaptar equipo convencional. Generador alta frecuencia, 20-49 kV, tubo con ventana de berilio, filtros Mo/Ro/Al, punto focal 0.1-0.3 mm (prohibido >0.4 mm), compresión 111-200 N, dosis glandular <3 mGy. Cuarto oscuro con filtro especial."},
+  {q:"¿Qué avisos obligatorios establece la NOM-229?",a:"Cambio de propietario/responsable: dentro de 30 días hábiles.\nCierre o desmantelamiento: mínimo 5 días antes.\nModificaciones estructurales: presentar nueva memoria de blindaje y planos."},
+  {q:"¿Cuáles son los valores de control de Tomografía Computarizada?",a:"Aire: −1000 ±5 UH · Agua: 0 ±5 UH · Calibración semanal\nPosición mesa: error <2 mm · Reubicación: <1 mm · Espesor corte: <1 mm\nResolución bajo contraste: 1% · Alto contraste: 5 pl/cm"},
+  {q:"¿Quién debe ser el Responsable Sanitario de un laboratorio clínico? (NOM-007)",a:"Químico con mínimo 3 años de experiencia o posgrado, o médico especialista en patología clínica o con posgrado en laboratorio clínico."},
+  {q:"¿Cuántas opciones debe ofrecer el médico al paciente para laboratorio?",a:"Mínimo 3 opciones. No puede obligar a usar uno específico (NOM-007)."},
+  {q:"¿Qué equipo es OBLIGATORIO en el área de microbiología? (NOM-007)",a:"Campana de bioseguridad (obligatoria), estufa de cultivo 20-65°C con circulación de aire, mechero de acero inoxidable con regulador, refrigerador con termómetro."},
+  {q:"¿Cuáles son las 3 fases del control de calidad en laboratorios?",a:"Preanalítica · Analítica · Postanalítica (NOM-007). También participación en programas externos de evaluación."},
+  {q:"¿Cuál es la diferencia entre incidente adverso y queja de calidad? (NOM-240)",a:"Incidente adverso: producto en uso CON paciente. Hay relación causal.\nQueja de calidad: falla detectada SIN contacto con paciente."},
+  {q:"¿Cuáles son los 3 criterios para notificar un incidente adverso? (NOM-240)",a:"1. Ocurrió en México\n2. Existe relación causal con el dispositivo\n3. Resultado grave: muerte, deterioro grave, riesgo potencial de muerte, amenaza a salud pública, daño fetal o anomalías congénitas"},
+  {q:"Plazos de notificación de incidentes adversos (NOM-240)",a:"Amenaza grave a salud pública: 2 días hábiles\nMuerte o deterioro grave: 10 días naturales\nOtros incidentes: 30 días naturales\nReporte de seguimiento y final: máximo 6 meses"},
+  {q:"¿Qué diferencia hay entre error de uso y uso anormal? (NOM-240)",a:"Error de uso: SÍ se notifica al CNFV si genera daño grave o requiere acción de seguridad de campo.\nUso anormal: NO se notifica al CNFV pero sí se investiga internamente. Se protege identidad del usuario."},
+  {q:"¿Cuándo se informa una tendencia en tecnovigilancia? (NOM-240)",a:"Aumento significativo de incidentes obligatorios, de incidentes antes exentos, o cambio en tasa de notificación periódica. Fórmula: i = n/d (n=incidentes, d=volumen). IB = punto de comparación. IT = umbral."},
+  {q:"¿Qué son las zonas Gris, Negra y Blanca en quirófano? (NOM-016)",a:"Gris: semirrestringida (uniforme quirúrgico obligatorio, control de asepsia).\nNegra: no restringida (circulación general).\nBlanca (pasillo): restringida, solo personal autorizado con uniforme quirúrgico."},
+  {q:"¿Cuántos cambios de aire por hora requiere la sala de operaciones? (NOM-016)",a:"20 a 25 cambios de aire por hora, sin recirculación. Aire inyectado arriba, extraído abajo (NOM-016)."},
+  {q:"¿Cuáles son los colores de tuberías en la central de gases?",a:"Verde = oxígeno · Azul = óxido nitroso (NOM-016). Mínimo 2 alarmas de presión."},
+  {q:"¿Cuántos contactos grado médico por cubículo de UCI? (NOM-016 y NOM-025)",a:"Mínimo 16 contactos grado médico por cubículo, diferenciados por fuente y voltaje."},
+  {q:"¿Cuántas camas mínimas en recuperación postanestésica? (NOM-016)",a:"Mínimo 1 cama por quirófano, ubicada en área gris. Con tomas de O₂ y aire, equipo de aspiración y tarja para lavado de instrumental."},
+  {q:"¿Cuáles son los tipos de consultorios de especialidad? (NOM-016)",a:"Tipo I: entrevista y exploración.\nTipo II: incluye sanitario para paciente (Gineco-Obstetricia, Nefrología, Proctología).\nTipo III: incluye locales anexos para diagnóstico/tratamiento (Dermatología)."},
+  {q:"¿Cuáles son las Prioridades de ingreso a UCI? (NOM-025)",a:"Prioridad I: crítico inestable que requiere tratamiento intensivo.\nPrioridad II: grave con necesidad de monitoreo intensivo.\nPrioridad III: pocas probabilidades de recuperación.\nPrioridad IV: admisión no apropiada."},
+  {q:"¿Cuáles son los requisitos ambientales específicos de la UCIN?",a:"Ruido continuo: máx. 45 dB · Ruido transitorio: máx. 65 dB\nEspacio entre incubadoras: mín. 2 m · Área libre paso: mín. 2.4 m\nÁrea para madres: mín. 6 m² · Distancia ventana-cuna: mín. 0.6 m\nTemperatura UCI: 24-28°C · Humedad: 30-60%"},
+  {q:"¿Cuál es el tiempo máximo de permanencia en urgencias? (NOM-027)",a:"12 horas por razones médicas. En ese tiempo el médico debe establecer diagnóstico presuntivo, iniciar tratamiento, definir pronóstico y decidir hospitalización o traslado."},
+  {q:"¿Con qué frecuencia se registran notas de evolución en urgencias?",a:"Cada turno, cada 8 horas mínimo, y cuando haya cambios clínicos (NOM-027)."},
+  {q:"¿Qué deben tener los hospitales en cuanto a banco de sangre?",a:"Banco de sangre o servicio de transfusión. Laboratorio clínico y radiología disponibles 24 h/365 días (NOM-027)."},
+  {q:"¿Cuáles son las 3 Clases de dispositivos médicos por riesgo? (NOM-241)",a:"Clase I: bajo riesgo, no se introduce al organismo.\nClase II: moderado, permanece <30 días en el organismo.\nClase III: alto riesgo, permanece >30 días en el organismo."},
+  {q:"¿Cuáles son las 4 etapas de calificación en orden? (NOM-241)",a:"CD (Diseño) → CI (Instalación) → CO (Operación) → CE (Desempeño)\nCada etapa debe completarse antes de iniciar la siguiente."},
+  {q:"¿Cuántos lotes consecutivos se necesitan para validar un proceso? (NOM-241)",a:"Mínimo 3 lotes consecutivos comerciales."},
+  {q:"¿Cuánto tiempo se conservan documentos de fabricación? (NOM-241)",a:"Al menos 1 año después de la fecha de caducidad o 5 años después de la liberación del lote (lo que sea mayor). Documentos críticos: mientras el registro sanitario sea vigente."},
+  {q:"¿Qué restringe al personal en áreas de fabricación? (NOM-241)",a:"No joyas, no cosméticos, no alimentos/bebidas en áreas de trabajo, no fumar fuera de áreas designadas. Personal con enfermedad o lesión abierta debe retirarse del contacto con productos."},
+  {q:"¿Cuáles son los sistemas críticos que califica el HVAC? (NOM-241)",a:"Temperatura, humedad relativa, volumen de aire, presión diferencial, cambios de aire, conteo de partículas, flujo de aire, velocidad de aire, integridad de filtros HEPA."},
+  {q:"¿Qué es la liberación concurrente y cuándo se usa? (NOM-241)",a:"Liberar un lote antes de completar todas las pruebas. Solo en: baja demanda, productos con vida corta, emergencias sanitarias. Requiere aprobación del responsable sanitario, cumplimiento BPF, documentación completa e inclusión en programa de estabilidad."},
+  {q:"¿Cuál es la autoridad que regula seguridad radiológica en México? (NOM-031)",a:"CNSNS: Comisión Nacional de Seguridad Nuclear y Salvaguardias."},
+  {q:"¿Cuántas horas de entrenamiento inicial requiere el ESR Clase A y B?",a:"144 horas: 104 h teoría + 40 h práctica.\nInstalaciones tipo I-A, I-B, II-A, II-B (NOM-031)."},
+  {q:"¿Cuántas horas y con qué frecuencia se entrena el POE? (NOM-031)",a:"Inicial: 40 horas (24 h teoría + 16 h práctica).\nPeriódico: cada año. Impartido por el ESR de la instalación."},
+  {q:"¿Con qué frecuencia se entrena el ESR? (NOM-031)",a:"Entrenamiento periódico cada 5 años, mínimo 40 horas (Apéndice D)."},
+  {q:"¿Cuál es la escolaridad mínima para ser POE? (NOM-031)",a:"Nivel secundaria."},
+  {q:"¿Qué es la validación del diseño y cuándo se realiza? (NOM-241)",a:"Confirma que el producto cumple su uso previsto. Incluye pruebas en productos representativos y evaluaciones clínicas o de desempeño. Debe completarse ANTES de liberar el producto al mercado."},
+  {q:"¿Cuáles son las fuentes de información de un incidente adverso? (NOM-240)",a:"Estudios post comercialización, análisis de riesgos de diseño, estudios clínicos, información de fabricación/almacenamiento/venta/uso, análisis de tendencias, comunicados de autoridades sanitarias internacionales."},
+  {q:"¿Cuáles son los criterios de egreso de la UCIN?",a:"Paciente estable sin ventilación mecánica → traslado a cuidados intermedios.\nDefunción.\nEXCLUSIÓN: neonatos con malformaciones incompatibles con la vida."},
+  {q:"¿Qué debe incluir el Informe de Tecnovigilancia (renovación cada 5 años)?",a:"Monografía del producto, clase de riesgo, número de registro sanitario, periodo evaluado, número total de incidentes, incidentes graves, incidentes imprevistos, unidades comercializadas, pacientes expuestos, alertas y acciones correctivas. Se entrega mínimo 3 meses antes de solicitar renovación."},
+  {q:"¿Cuáles son los 13 elementos mínimos del SGC en NOM-241?",a:"1.Manual calidad 2.Auditorías 3.Quejas 4.Producto no conforme 5.Desviaciones y CAPA 6.Retiro del mercado 7.Control de cambios 8.PMV 9.Monitoreo del producto 10.Transferencia de tecnología 11.Gestión de riesgos 12.Control de documentos 13.Manejo de devoluciones"},
+];
+let c=0,s=false;
+function render(){
+  document.getElementById('fc-q').textContent=cards[c].q;
+  const a=document.getElementById('fc-a');
+  a.style.display='none';a.textContent=cards[c].a;
+  document.getElementById('fc-h').textContent='Toca para ver la respuesta';
+  document.getElementById('fc-cnt').textContent=(c+1)+' / '+cards.length;
+  document.getElementById('fcb').style.width=((c+1)/cards.length*100)+'%';
+  s=false;
+}
+function flip(){
+  const a=document.getElementById('fc-a');s=!s;
+  a.style.display=s?'block':'none';
+  document.getElementById('fc-h').textContent=s?'✓ Respuesta':'Toca para ver la respuesta';
+}
+function next(){c=(c+1)%cards.length;render();}
+function prev(){c=(c-1+cards.length)%cards.length;render();}
+render();
+</script>
+</body>
+</html>
